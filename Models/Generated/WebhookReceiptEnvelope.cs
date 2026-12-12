@@ -33,35 +33,43 @@ namespace Cheqi.Sdk.Models.Generated
         /// Initializes a new instance of the <see cref="WebhookReceiptEnvelope" /> class.
         /// </summary>
         /// <param name="companyId">companyId</param>
+        /// <param name="supplierPartyId">Cheqi identifier of the issuing company for a directly shared document.</param>
+        /// <param name="supplierPartyName">Issuing company name at direct delivery.</param>
         /// <param name="userId">userId</param>
         /// <param name="deliveryPurpose">deliveryPurpose</param>
         /// <param name="expenseSubmissionId">expenseSubmissionId</param>
         /// <param name="submittedByUserId">submittedByUserId</param>
         /// <param name="cheqiReceiptId">cheqiReceiptId</param>
+        /// <param name="parentCheqiReceiptId">parentCheqiReceiptId</param>
         /// <param name="routingIdentifier">routingIdentifier</param>
         /// <param name="encryptedEnvelope">encryptedEnvelope</param>
         /// <param name="encryptedEnvelopeKey">encryptedEnvelopeKey</param>
         /// <param name="publicKey">publicKey</param>
         /// <param name="recipientKeyAlgorithm">recipientKeyAlgorithm</param>
+        /// <param name="contentType">For direct sharing, receipt-payload identifies merchant ReceiptPayload JSON and credit-note-payload identifies CreditNotePayload JSON.</param>
         /// <param name="envelopeVersion">envelopeVersion</param>
         /// <param name="receiptGeneratorVersion">receiptGeneratorVersion</param>
         /// <param name="finalHash">finalHash</param>
         /// <param name="clientId">Public OAuth client ID of the client application that owns the webhook subscription.</param>
         /// <param name="createdAt">createdAt</param>
         [JsonConstructor]
-        public WebhookReceiptEnvelope(Option<Guid?> companyId = default, Option<Guid?> userId = default, Option<DeliveryPurposeEnum?> deliveryPurpose = default, Option<Guid?> expenseSubmissionId = default, Option<Guid?> submittedByUserId = default, Option<string?> cheqiReceiptId = default, Option<RoutingIdentifier?> routingIdentifier = default, Option<string?> encryptedEnvelope = default, Option<string?> encryptedEnvelopeKey = default, Option<string?> publicKey = default, Option<string?> recipientKeyAlgorithm = default, Option<int?> envelopeVersion = default, Option<string?> receiptGeneratorVersion = default, Option<string?> finalHash = default, Option<string?> clientId = default, Option<DateTimeOffset?> createdAt = default)
+        public WebhookReceiptEnvelope(Option<Guid?> companyId = default, Option<Guid?> supplierPartyId = default, Option<string?> supplierPartyName = default, Option<Guid?> userId = default, Option<DeliveryPurposeEnum?> deliveryPurpose = default, Option<Guid?> expenseSubmissionId = default, Option<Guid?> submittedByUserId = default, Option<string?> cheqiReceiptId = default, Option<string?> parentCheqiReceiptId = default, Option<RoutingIdentifier?> routingIdentifier = default, Option<string?> encryptedEnvelope = default, Option<string?> encryptedEnvelopeKey = default, Option<string?> publicKey = default, Option<string?> recipientKeyAlgorithm = default, Option<string?> contentType = default, Option<int?> envelopeVersion = default, Option<string?> receiptGeneratorVersion = default, Option<string?> finalHash = default, Option<string?> clientId = default, Option<DateTimeOffset?> createdAt = default)
         {
             CompanyIdOption = companyId;
+            SupplierPartyIdOption = supplierPartyId;
+            SupplierPartyNameOption = supplierPartyName;
             UserIdOption = userId;
             DeliveryPurposeOption = deliveryPurpose;
             ExpenseSubmissionIdOption = expenseSubmissionId;
             SubmittedByUserIdOption = submittedByUserId;
             CheqiReceiptIdOption = cheqiReceiptId;
+            ParentCheqiReceiptIdOption = parentCheqiReceiptId;
             RoutingIdentifierOption = routingIdentifier;
             EncryptedEnvelopeOption = encryptedEnvelope;
             EncryptedEnvelopeKeyOption = encryptedEnvelopeKey;
             PublicKeyOption = publicKey;
             RecipientKeyAlgorithmOption = recipientKeyAlgorithm;
+            ContentTypeOption = contentType;
             EnvelopeVersionOption = envelopeVersion;
             ReceiptGeneratorVersionOption = receiptGeneratorVersion;
             FinalHashOption = finalHash;
@@ -151,6 +159,34 @@ namespace Cheqi.Sdk.Models.Generated
         public Guid? CompanyId { get { return this.CompanyIdOption; } set { this.CompanyIdOption = new(value); } }
 
         /// <summary>
+        /// Used to track the state of SupplierPartyId
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<Guid?> SupplierPartyIdOption { get; private set; }
+
+        /// <summary>
+        /// Cheqi identifier of the issuing company for a directly shared document.
+        /// </summary>
+        /// <value>Cheqi identifier of the issuing company for a directly shared document.</value>
+        [JsonPropertyName("supplierPartyId")]
+        public Guid? SupplierPartyId { get { return this.SupplierPartyIdOption; } set { this.SupplierPartyIdOption = new(value); } }
+
+        /// <summary>
+        /// Used to track the state of SupplierPartyName
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<string?> SupplierPartyNameOption { get; private set; }
+
+        /// <summary>
+        /// Issuing company name at direct delivery.
+        /// </summary>
+        /// <value>Issuing company name at direct delivery.</value>
+        [JsonPropertyName("supplierPartyName")]
+        public string? SupplierPartyName { get { return this.SupplierPartyNameOption; } set { this.SupplierPartyNameOption = new(value); } }
+
+        /// <summary>
         /// Used to track the state of UserId
         /// </summary>
         [JsonIgnore]
@@ -201,6 +237,19 @@ namespace Cheqi.Sdk.Models.Generated
         /// </summary>
         [JsonPropertyName("cheqiReceiptId")]
         public string? CheqiReceiptId { get { return this.CheqiReceiptIdOption; } set { this.CheqiReceiptIdOption = new(value); } }
+
+        /// <summary>
+        /// Used to track the state of ParentCheqiReceiptId
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<string?> ParentCheqiReceiptIdOption { get; private set; }
+
+        /// <summary>
+        /// Gets or Sets ParentCheqiReceiptId
+        /// </summary>
+        [JsonPropertyName("parentCheqiReceiptId")]
+        public string? ParentCheqiReceiptId { get { return this.ParentCheqiReceiptIdOption; } set { this.ParentCheqiReceiptIdOption = new(value); } }
 
         /// <summary>
         /// Used to track the state of RoutingIdentifier
@@ -266,6 +315,20 @@ namespace Cheqi.Sdk.Models.Generated
         /// </summary>
         [JsonPropertyName("recipientKeyAlgorithm")]
         public string? RecipientKeyAlgorithm { get { return this.RecipientKeyAlgorithmOption; } set { this.RecipientKeyAlgorithmOption = new(value); } }
+
+        /// <summary>
+        /// Used to track the state of ContentType
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<string?> ContentTypeOption { get; private set; }
+
+        /// <summary>
+        /// For direct sharing, receipt-payload identifies merchant ReceiptPayload JSON and credit-note-payload identifies CreditNotePayload JSON.
+        /// </summary>
+        /// <value>For direct sharing, receipt-payload identifies merchant ReceiptPayload JSON and credit-note-payload identifies CreditNotePayload JSON.</value>
+        [JsonPropertyName("contentType")]
+        public string? ContentType { get { return this.ContentTypeOption; } set { this.ContentTypeOption = new(value); } }
 
         /// <summary>
         /// Used to track the state of EnvelopeVersion
@@ -342,16 +405,20 @@ namespace Cheqi.Sdk.Models.Generated
             StringBuilder sb = new StringBuilder();
             sb.Append("class WebhookReceiptEnvelope {\n");
             sb.Append("  CompanyId: ").Append(CompanyId).Append("\n");
+            sb.Append("  SupplierPartyId: ").Append(SupplierPartyId).Append("\n");
+            sb.Append("  SupplierPartyName: ").Append(SupplierPartyName).Append("\n");
             sb.Append("  UserId: ").Append(UserId).Append("\n");
             sb.Append("  DeliveryPurpose: ").Append(DeliveryPurpose).Append("\n");
             sb.Append("  ExpenseSubmissionId: ").Append(ExpenseSubmissionId).Append("\n");
             sb.Append("  SubmittedByUserId: ").Append(SubmittedByUserId).Append("\n");
             sb.Append("  CheqiReceiptId: ").Append(CheqiReceiptId).Append("\n");
+            sb.Append("  ParentCheqiReceiptId: ").Append(ParentCheqiReceiptId).Append("\n");
             sb.Append("  RoutingIdentifier: ").Append(RoutingIdentifier).Append("\n");
             sb.Append("  EncryptedEnvelope: ").Append(EncryptedEnvelope).Append("\n");
             sb.Append("  EncryptedEnvelopeKey: ").Append(EncryptedEnvelopeKey).Append("\n");
             sb.Append("  PublicKey: ").Append(PublicKey).Append("\n");
             sb.Append("  RecipientKeyAlgorithm: ").Append(RecipientKeyAlgorithm).Append("\n");
+            sb.Append("  ContentType: ").Append(ContentType).Append("\n");
             sb.Append("  EnvelopeVersion: ").Append(EnvelopeVersion).Append("\n");
             sb.Append("  ReceiptGeneratorVersion: ").Append(ReceiptGeneratorVersion).Append("\n");
             sb.Append("  FinalHash: ").Append(FinalHash).Append("\n");
@@ -390,16 +457,20 @@ namespace Cheqi.Sdk.Models.Generated
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
 
             Option<Guid?> companyId = default;
+            Option<Guid?> supplierPartyId = default;
+            Option<string?> supplierPartyName = default;
             Option<Guid?> userId = default;
             Option<WebhookReceiptEnvelope.DeliveryPurposeEnum?> deliveryPurpose = default;
             Option<Guid?> expenseSubmissionId = default;
             Option<Guid?> submittedByUserId = default;
             Option<string?> cheqiReceiptId = default;
+            Option<string?> parentCheqiReceiptId = default;
             Option<RoutingIdentifier?> routingIdentifier = default;
             Option<string?> encryptedEnvelope = default;
             Option<string?> encryptedEnvelopeKey = default;
             Option<string?> publicKey = default;
             Option<string?> recipientKeyAlgorithm = default;
+            Option<string?> contentType = default;
             Option<int?> envelopeVersion = default;
             Option<string?> receiptGeneratorVersion = default;
             Option<string?> finalHash = default;
@@ -424,6 +495,12 @@ namespace Cheqi.Sdk.Models.Generated
                         case "companyId":
                             companyId = new Option<Guid?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (Guid?)null : utf8JsonReader.GetGuid());
                             break;
+                        case "supplierPartyId":
+                            supplierPartyId = new Option<Guid?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (Guid?)null : utf8JsonReader.GetGuid());
+                            break;
+                        case "supplierPartyName":
+                            supplierPartyName = new Option<string?>(utf8JsonReader.GetString()!);
+                            break;
                         case "userId":
                             userId = new Option<Guid?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (Guid?)null : utf8JsonReader.GetGuid());
                             break;
@@ -441,6 +518,9 @@ namespace Cheqi.Sdk.Models.Generated
                         case "cheqiReceiptId":
                             cheqiReceiptId = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
+                        case "parentCheqiReceiptId":
+                            parentCheqiReceiptId = new Option<string?>(utf8JsonReader.GetString()!);
+                            break;
                         case "routingIdentifier":
                             routingIdentifier = new Option<RoutingIdentifier?>(JsonSerializer.Deserialize<RoutingIdentifier>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
@@ -455,6 +535,9 @@ namespace Cheqi.Sdk.Models.Generated
                             break;
                         case "recipientKeyAlgorithm":
                             recipientKeyAlgorithm = new Option<string?>(utf8JsonReader.GetString()!);
+                            break;
+                        case "contentType":
+                            contentType = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
                         case "envelopeVersion":
                             envelopeVersion = new Option<int?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (int?)null : utf8JsonReader.GetInt32());
@@ -480,6 +563,12 @@ namespace Cheqi.Sdk.Models.Generated
             if (companyId.IsSet && companyId.Value == null)
                 throw new ArgumentNullException(nameof(companyId), "Property is not nullable for class WebhookReceiptEnvelope.");
 
+            if (supplierPartyId.IsSet && supplierPartyId.Value == null)
+                throw new ArgumentNullException(nameof(supplierPartyId), "Property is not nullable for class WebhookReceiptEnvelope.");
+
+            if (supplierPartyName.IsSet && supplierPartyName.Value == null)
+                throw new ArgumentNullException(nameof(supplierPartyName), "Property is not nullable for class WebhookReceiptEnvelope.");
+
             if (userId.IsSet && userId.Value == null)
                 throw new ArgumentNullException(nameof(userId), "Property is not nullable for class WebhookReceiptEnvelope.");
 
@@ -494,6 +583,9 @@ namespace Cheqi.Sdk.Models.Generated
 
             if (cheqiReceiptId.IsSet && cheqiReceiptId.Value == null)
                 throw new ArgumentNullException(nameof(cheqiReceiptId), "Property is not nullable for class WebhookReceiptEnvelope.");
+
+            if (parentCheqiReceiptId.IsSet && parentCheqiReceiptId.Value == null)
+                throw new ArgumentNullException(nameof(parentCheqiReceiptId), "Property is not nullable for class WebhookReceiptEnvelope.");
 
             if (routingIdentifier.IsSet && routingIdentifier.Value == null)
                 throw new ArgumentNullException(nameof(routingIdentifier), "Property is not nullable for class WebhookReceiptEnvelope.");
@@ -510,6 +602,9 @@ namespace Cheqi.Sdk.Models.Generated
             if (recipientKeyAlgorithm.IsSet && recipientKeyAlgorithm.Value == null)
                 throw new ArgumentNullException(nameof(recipientKeyAlgorithm), "Property is not nullable for class WebhookReceiptEnvelope.");
 
+            if (contentType.IsSet && contentType.Value == null)
+                throw new ArgumentNullException(nameof(contentType), "Property is not nullable for class WebhookReceiptEnvelope.");
+
             if (envelopeVersion.IsSet && envelopeVersion.Value == null)
                 throw new ArgumentNullException(nameof(envelopeVersion), "Property is not nullable for class WebhookReceiptEnvelope.");
 
@@ -522,7 +617,7 @@ namespace Cheqi.Sdk.Models.Generated
             if (createdAt.IsSet && createdAt.Value == null)
                 throw new ArgumentNullException(nameof(createdAt), "Property is not nullable for class WebhookReceiptEnvelope.");
 
-            return new WebhookReceiptEnvelope(companyId, userId, deliveryPurpose, expenseSubmissionId, submittedByUserId, cheqiReceiptId, routingIdentifier, encryptedEnvelope, encryptedEnvelopeKey, publicKey, recipientKeyAlgorithm, envelopeVersion, receiptGeneratorVersion, finalHash, clientId, createdAt);
+            return new WebhookReceiptEnvelope(companyId, supplierPartyId, supplierPartyName, userId, deliveryPurpose, expenseSubmissionId, submittedByUserId, cheqiReceiptId, parentCheqiReceiptId, routingIdentifier, encryptedEnvelope, encryptedEnvelopeKey, publicKey, recipientKeyAlgorithm, contentType, envelopeVersion, receiptGeneratorVersion, finalHash, clientId, createdAt);
         }
 
         /// <summary>
@@ -549,8 +644,14 @@ namespace Cheqi.Sdk.Models.Generated
         /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, WebhookReceiptEnvelope webhookReceiptEnvelope, JsonSerializerOptions jsonSerializerOptions)
         {
+            if (webhookReceiptEnvelope.SupplierPartyNameOption.IsSet && webhookReceiptEnvelope.SupplierPartyName == null)
+                throw new ArgumentNullException(nameof(webhookReceiptEnvelope.SupplierPartyName), "Property is required for class WebhookReceiptEnvelope.");
+
             if (webhookReceiptEnvelope.CheqiReceiptIdOption.IsSet && webhookReceiptEnvelope.CheqiReceiptId == null)
                 throw new ArgumentNullException(nameof(webhookReceiptEnvelope.CheqiReceiptId), "Property is required for class WebhookReceiptEnvelope.");
+
+            if (webhookReceiptEnvelope.ParentCheqiReceiptIdOption.IsSet && webhookReceiptEnvelope.ParentCheqiReceiptId == null)
+                throw new ArgumentNullException(nameof(webhookReceiptEnvelope.ParentCheqiReceiptId), "Property is required for class WebhookReceiptEnvelope.");
 
             if (webhookReceiptEnvelope.RoutingIdentifierOption.IsSet && webhookReceiptEnvelope.RoutingIdentifier == null)
                 throw new ArgumentNullException(nameof(webhookReceiptEnvelope.RoutingIdentifier), "Property is required for class WebhookReceiptEnvelope.");
@@ -567,6 +668,9 @@ namespace Cheqi.Sdk.Models.Generated
             if (webhookReceiptEnvelope.RecipientKeyAlgorithmOption.IsSet && webhookReceiptEnvelope.RecipientKeyAlgorithm == null)
                 throw new ArgumentNullException(nameof(webhookReceiptEnvelope.RecipientKeyAlgorithm), "Property is required for class WebhookReceiptEnvelope.");
 
+            if (webhookReceiptEnvelope.ContentTypeOption.IsSet && webhookReceiptEnvelope.ContentType == null)
+                throw new ArgumentNullException(nameof(webhookReceiptEnvelope.ContentType), "Property is required for class WebhookReceiptEnvelope.");
+
             if (webhookReceiptEnvelope.ReceiptGeneratorVersionOption.IsSet && webhookReceiptEnvelope.ReceiptGeneratorVersion == null)
                 throw new ArgumentNullException(nameof(webhookReceiptEnvelope.ReceiptGeneratorVersion), "Property is required for class WebhookReceiptEnvelope.");
 
@@ -575,6 +679,12 @@ namespace Cheqi.Sdk.Models.Generated
 
             if (webhookReceiptEnvelope.CompanyIdOption.IsSet)
                 writer.WriteString("companyId", webhookReceiptEnvelope.CompanyIdOption.Value!.Value);
+
+            if (webhookReceiptEnvelope.SupplierPartyIdOption.IsSet)
+                writer.WriteString("supplierPartyId", webhookReceiptEnvelope.SupplierPartyIdOption.Value!.Value);
+
+            if (webhookReceiptEnvelope.SupplierPartyNameOption.IsSet)
+                writer.WriteString("supplierPartyName", webhookReceiptEnvelope.SupplierPartyName);
 
             if (webhookReceiptEnvelope.UserIdOption.IsSet)
                 writer.WriteString("userId", webhookReceiptEnvelope.UserIdOption.Value!.Value);
@@ -593,6 +703,9 @@ namespace Cheqi.Sdk.Models.Generated
             if (webhookReceiptEnvelope.CheqiReceiptIdOption.IsSet)
                 writer.WriteString("cheqiReceiptId", webhookReceiptEnvelope.CheqiReceiptId);
 
+            if (webhookReceiptEnvelope.ParentCheqiReceiptIdOption.IsSet)
+                writer.WriteString("parentCheqiReceiptId", webhookReceiptEnvelope.ParentCheqiReceiptId);
+
             if (webhookReceiptEnvelope.RoutingIdentifierOption.IsSet)
             {
                 writer.WritePropertyName("routingIdentifier");
@@ -609,6 +722,9 @@ namespace Cheqi.Sdk.Models.Generated
 
             if (webhookReceiptEnvelope.RecipientKeyAlgorithmOption.IsSet)
                 writer.WriteString("recipientKeyAlgorithm", webhookReceiptEnvelope.RecipientKeyAlgorithm);
+
+            if (webhookReceiptEnvelope.ContentTypeOption.IsSet)
+                writer.WriteString("contentType", webhookReceiptEnvelope.ContentType);
 
             if (webhookReceiptEnvelope.EnvelopeVersionOption.IsSet)
                 {

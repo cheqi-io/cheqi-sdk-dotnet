@@ -36,13 +36,17 @@ namespace Cheqi.Sdk.Models.Generated
         /// <param name="tokenType">tokenType</param>
         /// <param name="expiresIn">expiresIn</param>
         /// <param name="scope">scope</param>
+        /// <param name="storeCreation">storeCreation</param>
+        /// <param name="qrFallback">qrFallback</param>
         [JsonConstructor]
-        public OAuthTokenExchangeResponse(Option<string?> accessToken = default, Option<TokenTypeEnum?> tokenType = default, Option<long?> expiresIn = default, Option<string?> scope = default)
+        public OAuthTokenExchangeResponse(Option<string?> accessToken = default, Option<TokenTypeEnum?> tokenType = default, Option<long?> expiresIn = default, Option<string?> scope = default, Option<StoreCreationEnum?> storeCreation = default, Option<QrFallback?> qrFallback = default)
         {
             AccessTokenOption = accessToken;
             TokenTypeOption = tokenType;
             ExpiresInOption = expiresIn;
             ScopeOption = scope;
+            StoreCreationOption = storeCreation;
+            QrFallbackOption = qrFallback;
             OnCreated();
         }
 
@@ -170,6 +174,99 @@ namespace Cheqi.Sdk.Models.Generated
         public TokenTypeEnum? TokenType { get { return this.TokenTypeOption; } set { this.TokenTypeOption = new(value); } }
 
         /// <summary>
+        /// Defines StoreCreation
+        /// </summary>
+        public enum StoreCreationEnum
+        {
+            /// <summary>
+            /// Enum ALLOWED for value: ALLOWED
+            /// </summary>
+            ALLOWED = 1,
+
+            /// <summary>
+            /// Enum APPROVALREQUIRED for value: APPROVAL_REQUIRED
+            /// </summary>
+            APPROVALREQUIRED = 2,
+
+            /// <summary>
+            /// Enum UNAVAILABLE for value: UNAVAILABLE
+            /// </summary>
+            UNAVAILABLE = 3
+        }
+
+        /// <summary>
+        /// Returns a <see cref="StoreCreationEnum"/>
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        /// <exception cref="NotImplementedException"></exception>
+        public static StoreCreationEnum StoreCreationEnumFromString(string value)
+        {
+            if (value.Equals("ALLOWED"))
+                return StoreCreationEnum.ALLOWED;
+
+            if (value.Equals("APPROVAL_REQUIRED"))
+                return StoreCreationEnum.APPROVALREQUIRED;
+
+            if (value.Equals("UNAVAILABLE"))
+                return StoreCreationEnum.UNAVAILABLE;
+
+            throw new NotImplementedException($"Could not convert value to type StoreCreationEnum: '{value}'");
+        }
+
+        /// <summary>
+        /// Returns a <see cref="StoreCreationEnum"/>
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public static StoreCreationEnum? StoreCreationEnumFromStringOrDefault(string value)
+        {
+            if (value.Equals("ALLOWED"))
+                return StoreCreationEnum.ALLOWED;
+
+            if (value.Equals("APPROVAL_REQUIRED"))
+                return StoreCreationEnum.APPROVALREQUIRED;
+
+            if (value.Equals("UNAVAILABLE"))
+                return StoreCreationEnum.UNAVAILABLE;
+
+            return null;
+        }
+
+        /// <summary>
+        /// Converts the <see cref="StoreCreationEnum"/> to the json value
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        /// <exception cref="NotImplementedException"></exception>
+        public static string StoreCreationEnumToJsonValue(StoreCreationEnum? value)
+        {
+            if (value == StoreCreationEnum.ALLOWED)
+                return "ALLOWED";
+
+            if (value == StoreCreationEnum.APPROVALREQUIRED)
+                return "APPROVAL_REQUIRED";
+
+            if (value == StoreCreationEnum.UNAVAILABLE)
+                return "UNAVAILABLE";
+
+            throw new NotImplementedException($"Value could not be handled: '{value}'");
+        }
+
+        /// <summary>
+        /// Used to track the state of StoreCreation
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<StoreCreationEnum?> StoreCreationOption { get; private set; }
+
+        /// <summary>
+        /// Gets or Sets StoreCreation
+        /// </summary>
+        [JsonPropertyName("store_creation")]
+        public StoreCreationEnum? StoreCreation { get { return this.StoreCreationOption; } set { this.StoreCreationOption = new(value); } }
+
+        /// <summary>
         /// Used to track the state of AccessToken
         /// </summary>
         [JsonIgnore]
@@ -209,6 +306,19 @@ namespace Cheqi.Sdk.Models.Generated
         public string? Scope { get { return this.ScopeOption; } set { this.ScopeOption = new(value); } }
 
         /// <summary>
+        /// Used to track the state of QrFallback
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<QrFallback?> QrFallbackOption { get; private set; }
+
+        /// <summary>
+        /// Gets or Sets QrFallback
+        /// </summary>
+        [JsonPropertyName("qr_fallback")]
+        public QrFallback? QrFallback { get { return this.QrFallbackOption; } set { this.QrFallbackOption = new(value); } }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -220,6 +330,8 @@ namespace Cheqi.Sdk.Models.Generated
             sb.Append("  TokenType: ").Append(TokenType).Append("\n");
             sb.Append("  ExpiresIn: ").Append(ExpiresIn).Append("\n");
             sb.Append("  Scope: ").Append(Scope).Append("\n");
+            sb.Append("  StoreCreation: ").Append(StoreCreation).Append("\n");
+            sb.Append("  QrFallback: ").Append(QrFallback).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -251,6 +363,8 @@ namespace Cheqi.Sdk.Models.Generated
             Option<OAuthTokenExchangeResponse.TokenTypeEnum?> tokenType = default;
             Option<long?> expiresIn = default;
             Option<string?> scope = default;
+            Option<OAuthTokenExchangeResponse.StoreCreationEnum?> storeCreation = default;
+            Option<QrFallback?> qrFallback = default;
 
             while (utf8JsonReader.Read())
             {
@@ -281,6 +395,14 @@ namespace Cheqi.Sdk.Models.Generated
                         case "scope":
                             scope = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
+                        case "store_creation":
+                            string? storeCreationRawValue = utf8JsonReader.GetString();
+                            if (storeCreationRawValue != null)
+                                storeCreation = new Option<OAuthTokenExchangeResponse.StoreCreationEnum?>(OAuthTokenExchangeResponse.StoreCreationEnumFromStringOrDefault(storeCreationRawValue));
+                            break;
+                        case "qr_fallback":
+                            qrFallback = new Option<QrFallback?>(JsonSerializer.Deserialize<QrFallback>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            break;
                         default:
                             break;
                     }
@@ -299,7 +421,13 @@ namespace Cheqi.Sdk.Models.Generated
             if (scope.IsSet && scope.Value == null)
                 throw new ArgumentNullException(nameof(scope), "Property is not nullable for class OAuthTokenExchangeResponse.");
 
-            return new OAuthTokenExchangeResponse(accessToken, tokenType, expiresIn, scope);
+            if (storeCreation.IsSet && storeCreation.Value == null)
+                throw new ArgumentNullException(nameof(storeCreation), "Property is not nullable for class OAuthTokenExchangeResponse.");
+
+            if (qrFallback.IsSet && qrFallback.Value == null)
+                throw new ArgumentNullException(nameof(qrFallback), "Property is not nullable for class OAuthTokenExchangeResponse.");
+
+            return new OAuthTokenExchangeResponse(accessToken, tokenType, expiresIn, scope, storeCreation, qrFallback);
         }
 
         /// <summary>
@@ -332,6 +460,9 @@ namespace Cheqi.Sdk.Models.Generated
             if (oAuthTokenExchangeResponse.ScopeOption.IsSet && oAuthTokenExchangeResponse.Scope == null)
                 throw new ArgumentNullException(nameof(oAuthTokenExchangeResponse.Scope), "Property is required for class OAuthTokenExchangeResponse.");
 
+            if (oAuthTokenExchangeResponse.QrFallbackOption.IsSet && oAuthTokenExchangeResponse.QrFallback == null)
+                throw new ArgumentNullException(nameof(oAuthTokenExchangeResponse.QrFallback), "Property is required for class OAuthTokenExchangeResponse.");
+
             if (oAuthTokenExchangeResponse.AccessTokenOption.IsSet)
                 writer.WriteString("access_token", oAuthTokenExchangeResponse.AccessToken);
 
@@ -348,6 +479,17 @@ namespace Cheqi.Sdk.Models.Generated
 
             if (oAuthTokenExchangeResponse.ScopeOption.IsSet)
                 writer.WriteString("scope", oAuthTokenExchangeResponse.Scope);
+
+            if (oAuthTokenExchangeResponse.StoreCreationOption.IsSet)
+            {
+    var storeCreationRawValue = OAuthTokenExchangeResponse.StoreCreationEnumToJsonValue(oAuthTokenExchangeResponse.StoreCreationOption.Value!.Value);
+                writer.WriteString("store_creation", storeCreationRawValue);
+            }
+            if (oAuthTokenExchangeResponse.QrFallbackOption.IsSet)
+            {
+                writer.WritePropertyName("qr_fallback");
+                JsonSerializer.Serialize(writer, oAuthTokenExchangeResponse.QrFallback, jsonSerializerOptions);
+            }
         }
     }
 }

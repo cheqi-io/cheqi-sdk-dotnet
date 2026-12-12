@@ -57,6 +57,7 @@ public sealed class CreditNoteService
             throw new ArgumentException("Credit notes require a digital owner-device route");
         ReceiptService.RequireText(match.MatchId, "matchId");
         var plaintext = creditNotePayload as string ?? JsonSerializer.Serialize(creditNotePayload, CheqiJson.CreateOptions());
+        plaintext = ReceiptService.WithSupplierParty(plaintext, match.SupplierParty);
         var envelope = new EncryptedCreditNoteEnvelope(match.MatchId!, parentCheqiReceiptId,
             match.Recipients.Select(recipient => _encryption.EncryptCreditNoteForRecipient(plaintext, recipient)).ToList());
         if (storeId.HasValue) envelope.StoreId = storeId;

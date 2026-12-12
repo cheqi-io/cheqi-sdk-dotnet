@@ -25,9 +25,9 @@ using System.Text.Json.Serialization;
 namespace Cheqi.Sdk.Models.Generated
 {
     /// <summary>
-    /// Receipt output selection. Choose at most one invoice format: UBL_INVOICE (generic UBL 2.1, valid against the UBL 2.1-2.5 schemas) or UBL_INVOICE_2_1_EN16931_CORE_2017_V1 (EN 16931:2017 core invoice, UBL 2.1 binding).
+    /// CHEQI selects wallet-generated JSON. CHEQI_JSON_DIRECT selects the issuer payload for direct application delivery. Choose at most one invoice format: UBL_INVOICE (generic UBL 2.1, valid against the UBL 2.1-2.5 schemas) or UBL_INVOICE_2_1_EN16931_CORE_2017_V1 (EN 16931:2017 core invoice, UBL 2.1 binding).
     /// </summary>
-    /// <value>Receipt output selection. Choose at most one invoice format: UBL_INVOICE (generic UBL 2.1, valid against the UBL 2.1-2.5 schemas) or UBL_INVOICE_2_1_EN16931_CORE_2017_V1 (EN 16931:2017 core invoice, UBL 2.1 binding).</value>
+    /// <value>CHEQI selects wallet-generated JSON. CHEQI_JSON_DIRECT selects the issuer payload for direct application delivery. Choose at most one invoice format: UBL_INVOICE (generic UBL 2.1, valid against the UBL 2.1-2.5 schemas) or UBL_INVOICE_2_1_EN16931_CORE_2017_V1 (EN 16931:2017 core invoice, UBL 2.1 binding).</value>
     public enum ReceiptFormat
     {
         /// <summary>
@@ -36,24 +36,29 @@ namespace Cheqi.Sdk.Models.Generated
         CHEQI = 1,
 
         /// <summary>
+        /// Enum CHEQIJSONDIRECT for value: CHEQI_JSON_DIRECT
+        /// </summary>
+        CHEQIJSONDIRECT = 2,
+
+        /// <summary>
         /// Enum UBLPURCHASERECEIPT for value: UBL_PURCHASE_RECEIPT
         /// </summary>
-        UBLPURCHASERECEIPT = 2,
+        UBLPURCHASERECEIPT = 3,
 
         /// <summary>
         /// Enum UBLINVOICE for value: UBL_INVOICE
         /// </summary>
-        UBLINVOICE = 3,
+        UBLINVOICE = 4,
 
         /// <summary>
         /// Enum UBLCREDITNOTE for value: UBL_CREDIT_NOTE
         /// </summary>
-        UBLCREDITNOTE = 4,
+        UBLCREDITNOTE = 5,
 
         /// <summary>
         /// Enum UBLINVOICE21EN16931CORE2017V1 for value: UBL_INVOICE_2_1_EN16931_CORE_2017_V1
         /// </summary>
-        UBLINVOICE21EN16931CORE2017V1 = 5
+        UBLINVOICE21EN16931CORE2017V1 = 6
     }
 
     /// <summary>
@@ -70,6 +75,9 @@ namespace Cheqi.Sdk.Models.Generated
         {
             if (value.Equals("CHEQI"))
                 return ReceiptFormat.CHEQI;
+
+            if (value.Equals("CHEQI_JSON_DIRECT"))
+                return ReceiptFormat.CHEQIJSONDIRECT;
 
             if (value.Equals("UBL_PURCHASE_RECEIPT"))
                 return ReceiptFormat.UBLPURCHASERECEIPT;
@@ -96,6 +104,9 @@ namespace Cheqi.Sdk.Models.Generated
             if (value.Equals("CHEQI"))
                 return ReceiptFormat.CHEQI;
 
+            if (value.Equals("CHEQI_JSON_DIRECT"))
+                return ReceiptFormat.CHEQIJSONDIRECT;
+
             if (value.Equals("UBL_PURCHASE_RECEIPT"))
                 return ReceiptFormat.UBLPURCHASERECEIPT;
 
@@ -121,6 +132,9 @@ namespace Cheqi.Sdk.Models.Generated
         {
             if (value == ReceiptFormat.CHEQI)
                 return "CHEQI";
+
+            if (value == ReceiptFormat.CHEQIJSONDIRECT)
+                return "CHEQI_JSON_DIRECT";
 
             if (value == ReceiptFormat.UBLPURCHASERECEIPT)
                 return "UBL_PURCHASE_RECEIPT";

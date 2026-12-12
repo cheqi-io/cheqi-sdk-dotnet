@@ -35,9 +35,9 @@ namespace Cheqi.Sdk.Models.Generated
         /// <param name="id">Unique identifier of this company identifier entry</param>
         /// <param name="identifierType">identifierType</param>
         /// <param name="registrationScheme">The local registration scheme or registry name. Use a known value or a custom string for unsupported registries.</param>
-        /// <param name="value">The actual identifier value</param>
+        /// <param name="value">Identifier value, 1–255 characters without control characters. KVK requires exactly 8 digits; Dutch VAT requires NL followed by 9 digits, B and 2 digits. VAT must have an issuing country prefix and passes national format checks for all EU countries and XI. VAT spaces are removed and letters upper-cased. These are format checks, not registry or checksum verification.</param>
         /// <param name="label">Human-readable display label for this identifier</param>
-        /// <param name="countryCode">ISO 3166-1 alpha-2 country code</param>
+        /// <param name="countryCode">Issuing country from the canonical receipt country list, normalized to upper case. VAT prefix must match this country (GR uses EL, MC uses FR, LI uses CH; GB also accepts XI for Northern Ireland). May differ from the company address country.</param>
         /// <param name="isVerified">Whether this identifier has been verified by Cheqi</param>
         /// <param name="verifiedAt">Timestamp when this identifier was verified</param>
         [JsonConstructor]
@@ -328,9 +328,9 @@ namespace Cheqi.Sdk.Models.Generated
         public Option<string?> ValueOption { get; private set; }
 
         /// <summary>
-        /// The actual identifier value
+        /// Identifier value, 1–255 characters without control characters. KVK requires exactly 8 digits; Dutch VAT requires NL followed by 9 digits, B and 2 digits. VAT must have an issuing country prefix and passes national format checks for all EU countries and XI. VAT spaces are removed and letters upper-cased. These are format checks, not registry or checksum verification.
         /// </summary>
-        /// <value>The actual identifier value</value>
+        /// <value>Identifier value, 1–255 characters without control characters. KVK requires exactly 8 digits; Dutch VAT requires NL followed by 9 digits, B and 2 digits. VAT must have an issuing country prefix and passes national format checks for all EU countries and XI. VAT spaces are removed and letters upper-cased. These are format checks, not registry or checksum verification.</value>
         /* <example>12345678</example> */
         [JsonPropertyName("value")]
         public string? Value { get { return this.ValueOption; } set { this.ValueOption = new(value); } }
@@ -358,9 +358,9 @@ namespace Cheqi.Sdk.Models.Generated
         public Option<string?> CountryCodeOption { get; private set; }
 
         /// <summary>
-        /// ISO 3166-1 alpha-2 country code
+        /// Issuing country from the canonical receipt country list, normalized to upper case. VAT prefix must match this country (GR uses EL, MC uses FR, LI uses CH; GB also accepts XI for Northern Ireland). May differ from the company address country.
         /// </summary>
-        /// <value>ISO 3166-1 alpha-2 country code</value>
+        /// <value>Issuing country from the canonical receipt country list, normalized to upper case. VAT prefix must match this country (GR uses EL, MC uses FR, LI uses CH; GB also accepts XI for Northern Ireland). May differ from the company address country.</value>
         /* <example>NL</example> */
         [JsonPropertyName("countryCode")]
         public string? CountryCode { get { return this.CountryCodeOption; } set { this.CountryCodeOption = new(value); } }

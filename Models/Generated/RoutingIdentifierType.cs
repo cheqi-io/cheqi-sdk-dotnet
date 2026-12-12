@@ -46,9 +46,14 @@ namespace Cheqi.Sdk.Models.Generated
         EMAIL = 3,
 
         /// <summary>
+        /// Enum RECEIPTSHARINGGRANT for value: RECEIPT_SHARING_GRANT
+        /// </summary>
+        RECEIPTSHARINGGRANT = 4,
+
+        /// <summary>
         /// Enum CASH for value: CASH
         /// </summary>
-        CASH = 4
+        CASH = 5
     }
 
     /// <summary>
@@ -72,6 +77,9 @@ namespace Cheqi.Sdk.Models.Generated
             if (value.Equals("EMAIL"))
                 return RoutingIdentifierType.EMAIL;
 
+            if (value.Equals("RECEIPT_SHARING_GRANT"))
+                return RoutingIdentifierType.RECEIPTSHARINGGRANT;
+
             if (value.Equals("CASH"))
                 return RoutingIdentifierType.CASH;
 
@@ -93,6 +101,9 @@ namespace Cheqi.Sdk.Models.Generated
 
             if (value.Equals("EMAIL"))
                 return RoutingIdentifierType.EMAIL;
+
+            if (value.Equals("RECEIPT_SHARING_GRANT"))
+                return RoutingIdentifierType.RECEIPTSHARINGGRANT;
 
             if (value.Equals("CASH"))
                 return RoutingIdentifierType.CASH;
@@ -116,6 +127,9 @@ namespace Cheqi.Sdk.Models.Generated
 
             if (value == RoutingIdentifierType.EMAIL)
                 return "EMAIL";
+
+            if (value == RoutingIdentifierType.RECEIPTSHARINGGRANT)
+                return "RECEIPT_SHARING_GRANT";
 
             if (value == RoutingIdentifierType.CASH)
                 return "CASH";

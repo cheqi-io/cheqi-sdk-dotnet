@@ -29,7 +29,9 @@ public sealed class CreditNoteServiceTests
     {
         using var rsa = RSA.Create(2048);
         using var harness = new SdkHarness();
-        harness.Enqueue(200, SdkHarness.Match(rsa: rsa));
+        var match = System.Text.Json.Nodes.JsonNode.Parse(SdkHarness.Match(rsa: rsa))!;
+        match["supplierParty"] = new System.Text.Json.Nodes.JsonObject { ["companyName"] = "Seller" };
+        harness.Enqueue(200, match.ToJsonString());
         harness.Enqueue(202, SdkHarness.Submitted);
         object payload = asString ? "{\"totalAmount\":-12.1}" : new { totalAmount = -12.1m };
         var result = await harness.Sdk.CreditNoteService.IssueCreditNoteAsync(SdkHarness.Identification(), "parent-1", payload);
@@ -38,7 +40,12 @@ public sealed class CreditNoteServiceTests
         Assert.Equal("/credit-note/encrypted", harness.Requests[1].Path);
         var envelope = SdkHarness.Read<EncryptedCreditNoteEnvelope>(harness.Requests[1].Body);
         Assert.Equal("parent-1", envelope.ParentCheqiReceiptId);
-        Assert.All(envelope.DeviceDeliveries, device => Assert.Equal("{\"totalAmount\":-12.1}", SdkHarness.Decrypt(device, rsa)));
+        Assert.All(envelope.DeviceDeliveries, device =>
+        {
+            using var json = System.Text.Json.JsonDocument.Parse(SdkHarness.Decrypt(device, rsa));
+            Assert.Equal(-12.1m, json.RootElement.GetProperty("totalAmount").GetDecimal());
+            Assert.Equal("Seller", json.RootElement.GetProperty("supplierParty").GetProperty("companyName").GetString());
+        });
         Assert.DoesNotContain("totalAmount", harness.Requests[1].Body);
     }
 

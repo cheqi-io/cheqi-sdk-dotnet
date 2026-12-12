@@ -39,8 +39,9 @@ namespace Cheqi.Sdk.Models.Generated
         /// <param name="recipients">recipients</param>
         /// <param name="submission">submission</param>
         /// <param name="retryAfterSeconds">retryAfterSeconds</param>
+        /// <param name="supplierParty">supplierParty</param>
         [JsonConstructor]
-        public MatchStatusResponse(Option<MatchState?> state = default, Option<string?> matchId = default, Option<RouteEnum?> route = default, Option<DateTimeOffset?> expiresAt = default, Option<List<MatchedRecipient>?> recipients = default, Option<ReceiptSubmissionResponse?> submission = default, Option<int?> retryAfterSeconds = default)
+        public MatchStatusResponse(Option<MatchState?> state = default, Option<string?> matchId = default, Option<RouteEnum?> route = default, Option<DateTimeOffset?> expiresAt = default, Option<List<MatchedRecipient>?> recipients = default, Option<ReceiptSubmissionResponse?> submission = default, Option<int?> retryAfterSeconds = default, Option<ReceiptSupplierParty?> supplierParty = default)
         {
             StateOption = state;
             MatchIdOption = matchId;
@@ -49,6 +50,7 @@ namespace Cheqi.Sdk.Models.Generated
             RecipientsOption = recipients;
             SubmissionOption = submission;
             RetryAfterSecondsOption = retryAfterSeconds;
+            SupplierPartyOption = supplierParty;
             OnCreated();
         }
 
@@ -226,6 +228,19 @@ namespace Cheqi.Sdk.Models.Generated
         public int? RetryAfterSeconds { get { return this.RetryAfterSecondsOption; } set { this.RetryAfterSecondsOption = new(value); } }
 
         /// <summary>
+        /// Used to track the state of SupplierParty
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<ReceiptSupplierParty?> SupplierPartyOption { get; private set; }
+
+        /// <summary>
+        /// Gets or Sets SupplierParty
+        /// </summary>
+        [JsonPropertyName("supplierParty")]
+        public ReceiptSupplierParty? SupplierParty { get { return this.SupplierPartyOption; } set { this.SupplierPartyOption = new(value); } }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -240,6 +255,7 @@ namespace Cheqi.Sdk.Models.Generated
             sb.Append("  Recipients: ").Append(Recipients).Append("\n");
             sb.Append("  Submission: ").Append(Submission).Append("\n");
             sb.Append("  RetryAfterSeconds: ").Append(RetryAfterSeconds).Append("\n");
+            sb.Append("  SupplierParty: ").Append(SupplierParty).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -279,6 +295,7 @@ namespace Cheqi.Sdk.Models.Generated
             Option<List<MatchedRecipient>?> recipients = default;
             Option<ReceiptSubmissionResponse?> submission = default;
             Option<int?> retryAfterSeconds = default;
+            Option<ReceiptSupplierParty?> supplierParty = default;
 
             while (utf8JsonReader.Read())
             {
@@ -320,6 +337,9 @@ namespace Cheqi.Sdk.Models.Generated
                         case "retryAfterSeconds":
                             retryAfterSeconds = new Option<int?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (int?)null : utf8JsonReader.GetInt32());
                             break;
+                        case "supplierParty":
+                            supplierParty = new Option<ReceiptSupplierParty?>(JsonSerializer.Deserialize<ReceiptSupplierParty>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            break;
                         default:
                             break;
                     }
@@ -347,7 +367,10 @@ namespace Cheqi.Sdk.Models.Generated
             if (retryAfterSeconds.IsSet && retryAfterSeconds.Value == null)
                 throw new ArgumentNullException(nameof(retryAfterSeconds), "Property is not nullable for class MatchStatusResponse.");
 
-            return new MatchStatusResponse(state, matchId, route, expiresAt, recipients, submission, retryAfterSeconds);
+            if (supplierParty.IsSet && supplierParty.Value == null)
+                throw new ArgumentNullException(nameof(supplierParty), "Property is not nullable for class MatchStatusResponse.");
+
+            return new MatchStatusResponse(state, matchId, route, expiresAt, recipients, submission, retryAfterSeconds, supplierParty);
         }
 
         /// <summary>
@@ -383,6 +406,9 @@ namespace Cheqi.Sdk.Models.Generated
             if (matchStatusResponse.SubmissionOption.IsSet && matchStatusResponse.Submission == null)
                 throw new ArgumentNullException(nameof(matchStatusResponse.Submission), "Property is required for class MatchStatusResponse.");
 
+            if (matchStatusResponse.SupplierPartyOption.IsSet && matchStatusResponse.SupplierParty == null)
+                throw new ArgumentNullException(nameof(matchStatusResponse.SupplierParty), "Property is required for class MatchStatusResponse.");
+
             if (matchStatusResponse.StateOption.IsSet)
             {
                 var stateRawValue = MatchStateValueConverter.ToJsonValue(matchStatusResponse.State!.Value);
@@ -417,6 +443,12 @@ namespace Cheqi.Sdk.Models.Generated
                     writer.WritePropertyName("retryAfterSeconds");
                     JsonSerializer.Serialize(writer, matchStatusResponse.RetryAfterSecondsOption.Value!.Value, jsonSerializerOptions);
                 }
+
+            if (matchStatusResponse.SupplierPartyOption.IsSet)
+            {
+                writer.WritePropertyName("supplierParty");
+                JsonSerializer.Serialize(writer, matchStatusResponse.SupplierParty, jsonSerializerOptions);
+            }
         }
     }
 }

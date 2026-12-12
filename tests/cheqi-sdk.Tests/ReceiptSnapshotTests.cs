@@ -21,6 +21,7 @@ public sealed class ReceiptSnapshotTests
         {
             payload.DocumentNumber = "CHANGED-AFTER-VALIDATION";
             var match = System.Text.Json.Nodes.JsonNode.Parse(SdkHarness.Match(rsa: rsa))!;
+            match["supplierParty"] = new System.Text.Json.Nodes.JsonObject { ["companyName"] = "Seller" };
             match["state"] = "MATCHED";
             match["route"] = "DIGITAL";
             return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
@@ -34,6 +35,8 @@ public sealed class ReceiptSnapshotTests
         var envelope = SdkHarness.Read<EncryptedReceiptEnvelope>(harness.Requests[1].Body);
         using var json = JsonDocument.Parse(SdkHarness.Decrypt(envelope.DeviceDeliveries[0], rsa));
         Assert.Equal("POS-001", json.RootElement.GetProperty("documentNumber").GetString());
+        Assert.Equal("Seller", json.RootElement.GetProperty("supplierParty").GetProperty("companyName").GetString());
+        Assert.Null(payload.SupplierParty);
     }
 
     [Fact]

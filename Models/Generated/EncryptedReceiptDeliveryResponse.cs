@@ -46,9 +46,12 @@ namespace Cheqi.Sdk.Models.Generated
         /// <param name="expenseSubmissionId">expenseSubmissionId</param>
         /// <param name="submittedByUserId">submittedByUserId</param>
         /// <param name="supplierPartyId">supplierPartyId</param>
+        /// <param name="supplierPartyName">supplierPartyName</param>
         /// <param name="creationDate">creationDate</param>
+        /// <param name="receiptSharingGrantId">receiptSharingGrantId</param>
+        /// <param name="contentType">Direct deliveries use receipt-payload for ReceiptPayload and credit-note-payload for CreditNotePayload.</param>
         [JsonConstructor]
-        public EncryptedReceiptDeliveryResponse(Option<string?> cheqiReceiptId = default, Option<string?> parentCheqiReceiptId = default, Option<DocumentType?> documentType = default, Option<string?> encryptedEnvelope = default, Option<string?> encryptedEnvelopeKey = default, Option<string?> publicKey = default, Option<string?> recipientKeyAlgorithm = default, Option<string?> receiptGeneratorVersion = default, Option<int?> envelopeVersion = default, Option<string?> finalHash = default, Option<DeliveryPurposeEnum?> deliveryPurpose = default, Option<Guid?> expenseSubmissionId = default, Option<Guid?> submittedByUserId = default, Option<Guid?> supplierPartyId = default, Option<DateTimeOffset?> creationDate = default)
+        public EncryptedReceiptDeliveryResponse(Option<string?> cheqiReceiptId = default, Option<string?> parentCheqiReceiptId = default, Option<DocumentType?> documentType = default, Option<string?> encryptedEnvelope = default, Option<string?> encryptedEnvelopeKey = default, Option<string?> publicKey = default, Option<string?> recipientKeyAlgorithm = default, Option<string?> receiptGeneratorVersion = default, Option<int?> envelopeVersion = default, Option<string?> finalHash = default, Option<DeliveryPurposeEnum?> deliveryPurpose = default, Option<Guid?> expenseSubmissionId = default, Option<Guid?> submittedByUserId = default, Option<Guid?> supplierPartyId = default, Option<string?> supplierPartyName = default, Option<DateTimeOffset?> creationDate = default, Option<Guid?> receiptSharingGrantId = default, Option<string?> contentType = default)
         {
             CheqiReceiptIdOption = cheqiReceiptId;
             ParentCheqiReceiptIdOption = parentCheqiReceiptId;
@@ -64,7 +67,10 @@ namespace Cheqi.Sdk.Models.Generated
             ExpenseSubmissionIdOption = expenseSubmissionId;
             SubmittedByUserIdOption = submittedByUserId;
             SupplierPartyIdOption = supplierPartyId;
+            SupplierPartyNameOption = supplierPartyName;
             CreationDateOption = creationDate;
+            ReceiptSharingGrantIdOption = receiptSharingGrantId;
+            ContentTypeOption = contentType;
             OnCreated();
         }
 
@@ -305,6 +311,19 @@ namespace Cheqi.Sdk.Models.Generated
         public Guid? SupplierPartyId { get { return this.SupplierPartyIdOption; } set { this.SupplierPartyIdOption = new(value); } }
 
         /// <summary>
+        /// Used to track the state of SupplierPartyName
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<string?> SupplierPartyNameOption { get; private set; }
+
+        /// <summary>
+        /// Gets or Sets SupplierPartyName
+        /// </summary>
+        [JsonPropertyName("supplierPartyName")]
+        public string? SupplierPartyName { get { return this.SupplierPartyNameOption; } set { this.SupplierPartyNameOption = new(value); } }
+
+        /// <summary>
         /// Used to track the state of CreationDate
         /// </summary>
         [JsonIgnore]
@@ -316,6 +335,33 @@ namespace Cheqi.Sdk.Models.Generated
         /// </summary>
         [JsonPropertyName("creationDate")]
         public DateTimeOffset? CreationDate { get { return this.CreationDateOption; } set { this.CreationDateOption = new(value); } }
+
+        /// <summary>
+        /// Used to track the state of ReceiptSharingGrantId
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<Guid?> ReceiptSharingGrantIdOption { get; private set; }
+
+        /// <summary>
+        /// Gets or Sets ReceiptSharingGrantId
+        /// </summary>
+        [JsonPropertyName("receiptSharingGrantId")]
+        public Guid? ReceiptSharingGrantId { get { return this.ReceiptSharingGrantIdOption; } set { this.ReceiptSharingGrantIdOption = new(value); } }
+
+        /// <summary>
+        /// Used to track the state of ContentType
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<string?> ContentTypeOption { get; private set; }
+
+        /// <summary>
+        /// Direct deliveries use receipt-payload for ReceiptPayload and credit-note-payload for CreditNotePayload.
+        /// </summary>
+        /// <value>Direct deliveries use receipt-payload for ReceiptPayload and credit-note-payload for CreditNotePayload.</value>
+        [JsonPropertyName("contentType")]
+        public string? ContentType { get { return this.ContentTypeOption; } set { this.ContentTypeOption = new(value); } }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -339,7 +385,10 @@ namespace Cheqi.Sdk.Models.Generated
             sb.Append("  ExpenseSubmissionId: ").Append(ExpenseSubmissionId).Append("\n");
             sb.Append("  SubmittedByUserId: ").Append(SubmittedByUserId).Append("\n");
             sb.Append("  SupplierPartyId: ").Append(SupplierPartyId).Append("\n");
+            sb.Append("  SupplierPartyName: ").Append(SupplierPartyName).Append("\n");
             sb.Append("  CreationDate: ").Append(CreationDate).Append("\n");
+            sb.Append("  ReceiptSharingGrantId: ").Append(ReceiptSharingGrantId).Append("\n");
+            sb.Append("  ContentType: ").Append(ContentType).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -386,7 +435,10 @@ namespace Cheqi.Sdk.Models.Generated
             Option<Guid?> expenseSubmissionId = default;
             Option<Guid?> submittedByUserId = default;
             Option<Guid?> supplierPartyId = default;
+            Option<string?> supplierPartyName = default;
             Option<DateTimeOffset?> creationDate = default;
+            Option<Guid?> receiptSharingGrantId = default;
+            Option<string?> contentType = default;
 
             while (utf8JsonReader.Read())
             {
@@ -449,8 +501,17 @@ namespace Cheqi.Sdk.Models.Generated
                         case "supplierPartyId":
                             supplierPartyId = new Option<Guid?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (Guid?)null : utf8JsonReader.GetGuid());
                             break;
+                        case "supplierPartyName":
+                            supplierPartyName = new Option<string?>(utf8JsonReader.GetString()!);
+                            break;
                         case "creationDate":
                             creationDate = new Option<DateTimeOffset?>(JsonSerializer.Deserialize<DateTimeOffset>(ref utf8JsonReader, jsonSerializerOptions));
+                            break;
+                        case "receiptSharingGrantId":
+                            receiptSharingGrantId = new Option<Guid?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (Guid?)null : utf8JsonReader.GetGuid());
+                            break;
+                        case "contentType":
+                            contentType = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
                         default:
                             break;
@@ -500,10 +561,19 @@ namespace Cheqi.Sdk.Models.Generated
             if (supplierPartyId.IsSet && supplierPartyId.Value == null)
                 throw new ArgumentNullException(nameof(supplierPartyId), "Property is not nullable for class EncryptedReceiptDeliveryResponse.");
 
+            if (supplierPartyName.IsSet && supplierPartyName.Value == null)
+                throw new ArgumentNullException(nameof(supplierPartyName), "Property is not nullable for class EncryptedReceiptDeliveryResponse.");
+
             if (creationDate.IsSet && creationDate.Value == null)
                 throw new ArgumentNullException(nameof(creationDate), "Property is not nullable for class EncryptedReceiptDeliveryResponse.");
 
-            return new EncryptedReceiptDeliveryResponse(cheqiReceiptId, parentCheqiReceiptId, documentType, encryptedEnvelope, encryptedEnvelopeKey, publicKey, recipientKeyAlgorithm, receiptGeneratorVersion, envelopeVersion, finalHash, deliveryPurpose, expenseSubmissionId, submittedByUserId, supplierPartyId, creationDate);
+            if (receiptSharingGrantId.IsSet && receiptSharingGrantId.Value == null)
+                throw new ArgumentNullException(nameof(receiptSharingGrantId), "Property is not nullable for class EncryptedReceiptDeliveryResponse.");
+
+            if (contentType.IsSet && contentType.Value == null)
+                throw new ArgumentNullException(nameof(contentType), "Property is not nullable for class EncryptedReceiptDeliveryResponse.");
+
+            return new EncryptedReceiptDeliveryResponse(cheqiReceiptId, parentCheqiReceiptId, documentType, encryptedEnvelope, encryptedEnvelopeKey, publicKey, recipientKeyAlgorithm, receiptGeneratorVersion, envelopeVersion, finalHash, deliveryPurpose, expenseSubmissionId, submittedByUserId, supplierPartyId, supplierPartyName, creationDate, receiptSharingGrantId, contentType);
         }
 
         /// <summary>
@@ -554,6 +624,12 @@ namespace Cheqi.Sdk.Models.Generated
             if (encryptedReceiptDeliveryResponse.FinalHashOption.IsSet && encryptedReceiptDeliveryResponse.FinalHash == null)
                 throw new ArgumentNullException(nameof(encryptedReceiptDeliveryResponse.FinalHash), "Property is required for class EncryptedReceiptDeliveryResponse.");
 
+            if (encryptedReceiptDeliveryResponse.SupplierPartyNameOption.IsSet && encryptedReceiptDeliveryResponse.SupplierPartyName == null)
+                throw new ArgumentNullException(nameof(encryptedReceiptDeliveryResponse.SupplierPartyName), "Property is required for class EncryptedReceiptDeliveryResponse.");
+
+            if (encryptedReceiptDeliveryResponse.ContentTypeOption.IsSet && encryptedReceiptDeliveryResponse.ContentType == null)
+                throw new ArgumentNullException(nameof(encryptedReceiptDeliveryResponse.ContentType), "Property is required for class EncryptedReceiptDeliveryResponse.");
+
             if (encryptedReceiptDeliveryResponse.CheqiReceiptIdOption.IsSet)
                 writer.WriteString("cheqiReceiptId", encryptedReceiptDeliveryResponse.CheqiReceiptId);
 
@@ -603,11 +679,20 @@ namespace Cheqi.Sdk.Models.Generated
             if (encryptedReceiptDeliveryResponse.SupplierPartyIdOption.IsSet)
                 writer.WriteString("supplierPartyId", encryptedReceiptDeliveryResponse.SupplierPartyIdOption.Value!.Value);
 
+            if (encryptedReceiptDeliveryResponse.SupplierPartyNameOption.IsSet)
+                writer.WriteString("supplierPartyName", encryptedReceiptDeliveryResponse.SupplierPartyName);
+
             if (encryptedReceiptDeliveryResponse.CreationDateOption.IsSet)
                 {
                     writer.WritePropertyName("creationDate");
                     JsonSerializer.Serialize(writer, encryptedReceiptDeliveryResponse.CreationDateOption.Value!.Value, jsonSerializerOptions);
                 }
+
+            if (encryptedReceiptDeliveryResponse.ReceiptSharingGrantIdOption.IsSet)
+                writer.WriteString("receiptSharingGrantId", encryptedReceiptDeliveryResponse.ReceiptSharingGrantIdOption.Value!.Value);
+
+            if (encryptedReceiptDeliveryResponse.ContentTypeOption.IsSet)
+                writer.WriteString("contentType", encryptedReceiptDeliveryResponse.ContentType);
         }
     }
 }

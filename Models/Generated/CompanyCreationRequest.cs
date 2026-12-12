@@ -32,8 +32,8 @@ namespace Cheqi.Sdk.Models.Generated
         /// <summary>
         /// Initializes a new instance of the <see cref="CompanyCreationRequest" /> class.
         /// </summary>
-        /// <param name="companyName">Display name of the company</param>
-        /// <param name="companyLegalName">Legal registered name of the company</param>
+        /// <param name="companyName">Display name of the company; trimmed, 1–255 characters without control characters</param>
+        /// <param name="companyLegalName">Legal registered name of the company; trimmed, 1–255 characters without control characters</param>
         /// <param name="address">address</param>
         /// <param name="companyEmail">Primary company email address</param>
         /// <param name="phoneNumber">Primary company phone number</param>
@@ -82,17 +82,17 @@ namespace Cheqi.Sdk.Models.Generated
         public ReturnProcessingMode? ReturnProcessingMode { get { return this.ReturnProcessingModeOption; } set { this.ReturnProcessingModeOption = new(value); } }
 
         /// <summary>
-        /// Display name of the company
+        /// Display name of the company; trimmed, 1–255 characters without control characters
         /// </summary>
-        /// <value>Display name of the company</value>
+        /// <value>Display name of the company; trimmed, 1–255 characters without control characters</value>
         /* <example>Example Coffee Shop</example> */
         [JsonPropertyName("companyName")]
         public string CompanyName { get; set; }
 
         /// <summary>
-        /// Legal registered name of the company
+        /// Legal registered name of the company; trimmed, 1–255 characters without control characters
         /// </summary>
-        /// <value>Legal registered name of the company</value>
+        /// <value>Legal registered name of the company; trimmed, 1–255 characters without control characters</value>
         /* <example>Example Coffee Shop B.V.</example> */
         [JsonPropertyName("companyLegalName")]
         public string CompanyLegalName { get; set; }
