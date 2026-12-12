@@ -1,10 +1,12 @@
 # Cheqi .NET SDK
 
-The .NET SDK provides the same receipt issuance, encrypted downloads, match recovery, credit-note issuance, decryption, verification, and store management as the Java SDK 3.2.0. Its APIs use `Task`, cancellation tokens, `Guid` identifiers, `decimal` amounts, `System.Text.Json`, dependency injection, and `Microsoft.Extensions.Logging`.
+The .NET SDK provides the same receipt issuance, encrypted downloads, match recovery, credit-note issuance, decryption, verification, and store management as the Java SDK 3.3.0. Its APIs use `Task`, cancellation tokens, `Guid` identifiers, `decimal` amounts, `System.Text.Json`, dependency injection, and `Microsoft.Extensions.Logging`.
 
 Version 2.0 is a breaking migration from the old server-generated template flow. The library targets .NET 8 and is tested on .NET 8 and .NET 10.
 
 ## Installation and initialization
+
+Version 3.1.0 embeds the matched seller in encrypted receipts and credit notes.
 
 Version 3.0.2 adds the shared offline receipt validator and uses one validated
 JSON snapshot throughout receipt issuance and recovery. Monetary amounts in
@@ -12,7 +14,7 @@ encrypted receipt payloads are decimal strings, matching Java; caller-owned
 models are not modified.
 
 ```sh
-dotnet add package cheqi-sdk --version 3.0.2
+dotnet add package cheqi-sdk --version 3.1.0
 ```
 
 ```csharp
