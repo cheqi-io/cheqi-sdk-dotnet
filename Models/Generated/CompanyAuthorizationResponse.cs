@@ -33,10 +33,20 @@ namespace Cheqi.Sdk.Models.Generated
         /// Initializes a new instance of the <see cref="CompanyAuthorizationResponse" /> class.
         /// </summary>
         /// <param name="grants">grants</param>
+        /// <param name="accessToken">Delegated access token for an approved personal receipt grant.</param>
+        /// <param name="tokenType">tokenType</param>
+        /// <param name="expiresIn">expiresIn</param>
+        /// <param name="refreshToken">refreshToken</param>
+        /// <param name="receiptSharingGrantId">receiptSharingGrantId</param>
         [JsonConstructor]
-        public CompanyAuthorizationResponse(Option<List<CompanyGrantMetadataResponse>?> grants = default)
+        public CompanyAuthorizationResponse(Option<List<CompanyGrantMetadataResponse>?> grants = default, Option<string?> accessToken = default, Option<string?> tokenType = default, Option<long?> expiresIn = default, Option<string?> refreshToken = default, Option<Guid?> receiptSharingGrantId = default)
         {
             GrantsOption = grants;
+            AccessTokenOption = accessToken;
+            TokenTypeOption = tokenType;
+            ExpiresInOption = expiresIn;
+            RefreshTokenOption = refreshToken;
+            ReceiptSharingGrantIdOption = receiptSharingGrantId;
             OnCreated();
         }
 
@@ -56,6 +66,72 @@ namespace Cheqi.Sdk.Models.Generated
         public List<CompanyGrantMetadataResponse>? Grants { get { return this.GrantsOption; } set { this.GrantsOption = new(value); } }
 
         /// <summary>
+        /// Used to track the state of AccessToken
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<string?> AccessTokenOption { get; private set; }
+
+        /// <summary>
+        /// Delegated access token for an approved personal receipt grant.
+        /// </summary>
+        /// <value>Delegated access token for an approved personal receipt grant.</value>
+        [JsonPropertyName("access_token")]
+        public string? AccessToken { get { return this.AccessTokenOption; } set { this.AccessTokenOption = new(value); } }
+
+        /// <summary>
+        /// Used to track the state of TokenType
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<string?> TokenTypeOption { get; private set; }
+
+        /// <summary>
+        /// Gets or Sets TokenType
+        /// </summary>
+        [JsonPropertyName("token_type")]
+        public string? TokenType { get { return this.TokenTypeOption; } set { this.TokenTypeOption = new(value); } }
+
+        /// <summary>
+        /// Used to track the state of ExpiresIn
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<long?> ExpiresInOption { get; private set; }
+
+        /// <summary>
+        /// Gets or Sets ExpiresIn
+        /// </summary>
+        [JsonPropertyName("expires_in")]
+        public long? ExpiresIn { get { return this.ExpiresInOption; } set { this.ExpiresInOption = new(value); } }
+
+        /// <summary>
+        /// Used to track the state of RefreshToken
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<string?> RefreshTokenOption { get; private set; }
+
+        /// <summary>
+        /// Gets or Sets RefreshToken
+        /// </summary>
+        [JsonPropertyName("refresh_token")]
+        public string? RefreshToken { get { return this.RefreshTokenOption; } set { this.RefreshTokenOption = new(value); } }
+
+        /// <summary>
+        /// Used to track the state of ReceiptSharingGrantId
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<Guid?> ReceiptSharingGrantIdOption { get; private set; }
+
+        /// <summary>
+        /// Gets or Sets ReceiptSharingGrantId
+        /// </summary>
+        [JsonPropertyName("receipt_sharing_grant_id")]
+        public Guid? ReceiptSharingGrantId { get { return this.ReceiptSharingGrantIdOption; } set { this.ReceiptSharingGrantIdOption = new(value); } }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -64,6 +140,11 @@ namespace Cheqi.Sdk.Models.Generated
             StringBuilder sb = new StringBuilder();
             sb.Append("class CompanyAuthorizationResponse {\n");
             sb.Append("  Grants: ").Append(Grants).Append("\n");
+            sb.Append("  AccessToken: ").Append(AccessToken).Append("\n");
+            sb.Append("  TokenType: ").Append(TokenType).Append("\n");
+            sb.Append("  ExpiresIn: ").Append(ExpiresIn).Append("\n");
+            sb.Append("  RefreshToken: ").Append(RefreshToken).Append("\n");
+            sb.Append("  ReceiptSharingGrantId: ").Append(ReceiptSharingGrantId).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -92,6 +173,11 @@ namespace Cheqi.Sdk.Models.Generated
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
 
             Option<List<CompanyGrantMetadataResponse>?> grants = default;
+            Option<string?> accessToken = default;
+            Option<string?> tokenType = default;
+            Option<long?> expiresIn = default;
+            Option<string?> refreshToken = default;
+            Option<Guid?> receiptSharingGrantId = default;
 
             while (utf8JsonReader.Read())
             {
@@ -111,6 +197,21 @@ namespace Cheqi.Sdk.Models.Generated
                         case "grants":
                             grants = new Option<List<CompanyGrantMetadataResponse>?>(JsonSerializer.Deserialize<List<CompanyGrantMetadataResponse>>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
+                        case "access_token":
+                            accessToken = new Option<string?>(utf8JsonReader.GetString()!);
+                            break;
+                        case "token_type":
+                            tokenType = new Option<string?>(utf8JsonReader.GetString()!);
+                            break;
+                        case "expires_in":
+                            expiresIn = new Option<long?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (long?)null : utf8JsonReader.GetInt64());
+                            break;
+                        case "refresh_token":
+                            refreshToken = new Option<string?>(utf8JsonReader.GetString()!);
+                            break;
+                        case "receipt_sharing_grant_id":
+                            receiptSharingGrantId = new Option<Guid?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (Guid?)null : utf8JsonReader.GetGuid());
+                            break;
                         default:
                             break;
                     }
@@ -120,7 +221,22 @@ namespace Cheqi.Sdk.Models.Generated
             if (grants.IsSet && grants.Value == null)
                 throw new ArgumentNullException(nameof(grants), "Property is not nullable for class CompanyAuthorizationResponse.");
 
-            return new CompanyAuthorizationResponse(grants);
+            if (accessToken.IsSet && accessToken.Value == null)
+                throw new ArgumentNullException(nameof(accessToken), "Property is not nullable for class CompanyAuthorizationResponse.");
+
+            if (tokenType.IsSet && tokenType.Value == null)
+                throw new ArgumentNullException(nameof(tokenType), "Property is not nullable for class CompanyAuthorizationResponse.");
+
+            if (expiresIn.IsSet && expiresIn.Value == null)
+                throw new ArgumentNullException(nameof(expiresIn), "Property is not nullable for class CompanyAuthorizationResponse.");
+
+            if (refreshToken.IsSet && refreshToken.Value == null)
+                throw new ArgumentNullException(nameof(refreshToken), "Property is not nullable for class CompanyAuthorizationResponse.");
+
+            if (receiptSharingGrantId.IsSet && receiptSharingGrantId.Value == null)
+                throw new ArgumentNullException(nameof(receiptSharingGrantId), "Property is not nullable for class CompanyAuthorizationResponse.");
+
+            return new CompanyAuthorizationResponse(grants, accessToken, tokenType, expiresIn, refreshToken, receiptSharingGrantId);
         }
 
         /// <summary>
@@ -150,11 +266,37 @@ namespace Cheqi.Sdk.Models.Generated
             if (companyAuthorizationResponse.GrantsOption.IsSet && companyAuthorizationResponse.Grants == null)
                 throw new ArgumentNullException(nameof(companyAuthorizationResponse.Grants), "Property is required for class CompanyAuthorizationResponse.");
 
+            if (companyAuthorizationResponse.AccessTokenOption.IsSet && companyAuthorizationResponse.AccessToken == null)
+                throw new ArgumentNullException(nameof(companyAuthorizationResponse.AccessToken), "Property is required for class CompanyAuthorizationResponse.");
+
+            if (companyAuthorizationResponse.TokenTypeOption.IsSet && companyAuthorizationResponse.TokenType == null)
+                throw new ArgumentNullException(nameof(companyAuthorizationResponse.TokenType), "Property is required for class CompanyAuthorizationResponse.");
+
+            if (companyAuthorizationResponse.RefreshTokenOption.IsSet && companyAuthorizationResponse.RefreshToken == null)
+                throw new ArgumentNullException(nameof(companyAuthorizationResponse.RefreshToken), "Property is required for class CompanyAuthorizationResponse.");
+
             if (companyAuthorizationResponse.GrantsOption.IsSet)
             {
                 writer.WritePropertyName("grants");
                 JsonSerializer.Serialize(writer, companyAuthorizationResponse.Grants, jsonSerializerOptions);
             }
+            if (companyAuthorizationResponse.AccessTokenOption.IsSet)
+                writer.WriteString("access_token", companyAuthorizationResponse.AccessToken);
+
+            if (companyAuthorizationResponse.TokenTypeOption.IsSet)
+                writer.WriteString("token_type", companyAuthorizationResponse.TokenType);
+
+            if (companyAuthorizationResponse.ExpiresInOption.IsSet)
+                {
+                    writer.WritePropertyName("expires_in");
+                    JsonSerializer.Serialize(writer, companyAuthorizationResponse.ExpiresInOption.Value!.Value, jsonSerializerOptions);
+                }
+
+            if (companyAuthorizationResponse.RefreshTokenOption.IsSet)
+                writer.WriteString("refresh_token", companyAuthorizationResponse.RefreshToken);
+
+            if (companyAuthorizationResponse.ReceiptSharingGrantIdOption.IsSet)
+                writer.WriteString("receipt_sharing_grant_id", companyAuthorizationResponse.ReceiptSharingGrantIdOption.Value!.Value);
         }
     }
 }

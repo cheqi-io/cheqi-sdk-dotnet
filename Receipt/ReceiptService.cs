@@ -67,7 +67,7 @@ public sealed class ReceiptService
                 return new ReceiptResult { State = ReceiptIssueState.EmailFallback, MatchId = match.MatchId,
                     DeliveryRouteType = Route.EMAILFALLBACK, ExpiresAt = match.ExpiresAt, EmailReceiptRequired = true };
         }
-        var envelope = GenerateEnvelope(match.MatchId!, match.Recipients, payloadJson, storeId);
+        var envelope = GenerateEnvelope(match.MatchId!, match.Recipients, match.SupplierParty, payloadJson, storeId);
         try { return ReceiptResult.Accepted(await SubmitPayloadAsync(envelope, options, cancellationToken).ConfigureAwait(false)); }
         catch (CheqiApiException exception) when (exception.HttpStatusCode == 410)
         { return ReceiptResult.Expired(match.MatchId!); }
@@ -116,7 +116,7 @@ public sealed class ReceiptService
     {
         ValidateRoute(match);
         if (ResolveRoute(match) != Route.DIGITAL) throw new ArgumentException("Match must have a digital owner-device route", nameof(match));
-        return GenerateEnvelope(match.MatchId!, match.Recipients, _validator.RequireValidJson(receiptPayload), storeId);
+        return GenerateEnvelope(match.MatchId!, match.Recipients, match.SupplierParty, _validator.RequireValidJson(receiptPayload), storeId);
     }
 
     public EncryptedReceiptEnvelope GenerateEncryptedReceiptEnvelope(MatchStatusResponse match, ReceiptPayload receiptPayload, Guid? storeId = null)
@@ -127,14 +127,24 @@ public sealed class ReceiptService
         ArgumentNullException.ThrowIfNull(match);
         if (match.State != MatchState.MATCHED || match.Route != MatchStatusResponse.RouteEnum.DIGITAL)
             throw new ArgumentException("Match must be MATCHED with a digital owner-device route", nameof(match));
-        return GenerateEnvelope(match.MatchId!, match.Recipients, payloadJson, storeId);
+        return GenerateEnvelope(match.MatchId!, match.Recipients, match.SupplierParty, payloadJson, storeId);
     }
 
-    private EncryptedReceiptEnvelope GenerateEnvelope(string matchId, List<MatchedRecipient>? recipients, string payloadJson, Guid? storeId)
+    internal static string WithSupplierParty(string json, ReceiptSupplierParty? supplier)
+    {
+        if (supplier is null) return json;
+        if (JsonNode.Parse(json) is not JsonObject document)
+            throw new ArgumentException("Expected a JSON document object.");
+        document["supplierParty"] = JsonSerializer.SerializeToNode(supplier, CheqiJson.CreateOptions());
+        return document.ToJsonString();
+    }
+
+    private EncryptedReceiptEnvelope GenerateEnvelope(string matchId, List<MatchedRecipient>? recipients, ReceiptSupplierParty? supplier, string payloadJson, Guid? storeId)
     {
         RequireText(matchId, nameof(matchId));
         if (recipients == null || recipients.Count == 0 || recipients.Any(recipient => recipient == null))
             throw new ArgumentException("Match must contain owner devices", nameof(recipients));
+        payloadJson = WithSupplierParty(payloadJson, supplier);
         var envelope = new EncryptedReceiptEnvelope(matchId, _encryption.EncryptReceiptForRecipients(payloadJson, recipients));
         if (storeId.HasValue) envelope.StoreId = storeId;
         return envelope;

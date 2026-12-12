@@ -85,6 +85,8 @@ Use `CustomApiEndpoint` for a local or private API. Set `ReceiptDownloadBaseUrl`
 
 ## Issue a receipt
 
+For digital receipts and credit notes, the SDK embeds the seller returned by Cheqi in `supplierParty` before encrypting each wallet or Direct copy. The matched seller replaces any seller supplied by the caller. When rebuilding a receipt from a recovered match, the SDK uses that match’s seller. Download fallback needs no seller lookup.
+
 Use models from `Cheqi.Sdk.Models.Generated`. They represent the published OpenAPI contract, including payment context, fiscalization and jurisdictional metadata, taxes, discounts, charges, and product identifiers.
 
 ```csharp
@@ -116,7 +118,7 @@ var result = await sdk.ReceiptService.IssueReceiptAsync(
     identification, payload, cancellationToken: cancellationToken);
 ```
 
-The SDK resolves a route, serializes the definitive values you supply, independently encrypts the same payload for each owner device with AES-256-GCM and RSA-OAEP-SHA256, and submits only ciphertext. It performs no receipt calculations or template enrichment. An accepted job can still be awaiting device processing; `result.Status` reports that backend status.
+The SDK resolves a route, serializes the definitive values you supply, independently encrypts the same payload for each matched recipient with AES-256-GCM and RSA-OAEP-SHA256, and submits only ciphertext. It performs no receipt calculations or template enrichment. An accepted job can still be awaiting device processing; `result.Status` reports that backend status.
 
 Pairing codes, card PARs, payment accounts, email addresses, and original Cheqi receipt IDs can identify customers. A payment type alone is valid anonymous payment context and can resolve a download fallback.
 

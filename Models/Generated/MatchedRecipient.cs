@@ -32,13 +32,15 @@ namespace Cheqi.Sdk.Models.Generated
         /// <summary>
         /// Initializes a new instance of the <see cref="MatchedRecipient" /> class.
         /// </summary>
+        /// <param name="optional">True when the issuer may omit this encrypted copy. Every matched device still requires a copy.</param>
         /// <param name="id">Temporary opaque recipient identifier for this match session.</param>
         /// <param name="publicKey">Public key for encrypting receipts for this recipient.</param>
         /// <param name="keyAlgorithm">Algorithm used for the public key (e.g., \&quot;RSA\&quot;, \&quot;RSA_2048\&quot;).</param>
         /// <param name="acceptedFormats">Receipt formats this recipient accepts (e.g., CHEQI, UBL_PURCHASE_RECEIPT).</param>
         [JsonConstructor]
-        public MatchedRecipient(Option<string?> id = default, Option<string?> publicKey = default, Option<string?> keyAlgorithm = default, Option<List<ReceiptFormat>?> acceptedFormats = default)
+        public MatchedRecipient(Option<bool?> optional = default, Option<string?> id = default, Option<string?> publicKey = default, Option<string?> keyAlgorithm = default, Option<List<ReceiptFormat>?> acceptedFormats = default)
         {
+            OptionalOption = optional;
             IdOption = id;
             PublicKeyOption = publicKey;
             KeyAlgorithmOption = keyAlgorithm;
@@ -47,6 +49,20 @@ namespace Cheqi.Sdk.Models.Generated
         }
 
         partial void OnCreated();
+
+        /// <summary>
+        /// Used to track the state of Optional
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<bool?> OptionalOption { get; private set; }
+
+        /// <summary>
+        /// True when the issuer may omit this encrypted copy. Every matched device still requires a copy.
+        /// </summary>
+        /// <value>True when the issuer may omit this encrypted copy. Every matched device still requires a copy.</value>
+        [JsonPropertyName("optional")]
+        public bool? Optional { get { return this.OptionalOption; } set { this.OptionalOption = new(value); } }
 
         /// <summary>
         /// Used to track the state of Id
@@ -112,6 +128,7 @@ namespace Cheqi.Sdk.Models.Generated
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class MatchedRecipient {\n");
+            sb.Append("  Optional: ").Append(Optional).Append("\n");
             sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  PublicKey: ").Append(PublicKey).Append("\n");
             sb.Append("  KeyAlgorithm: ").Append(KeyAlgorithm).Append("\n");
@@ -143,6 +160,7 @@ namespace Cheqi.Sdk.Models.Generated
 
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
 
+            Option<bool?> optional = default;
             Option<string?> id = default;
             Option<string?> publicKey = default;
             Option<string?> keyAlgorithm = default;
@@ -163,6 +181,9 @@ namespace Cheqi.Sdk.Models.Generated
 
                     switch (localVarJsonPropertyName)
                     {
+                        case "optional":
+                            optional = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
+                            break;
                         case "id":
                             id = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
@@ -181,6 +202,9 @@ namespace Cheqi.Sdk.Models.Generated
                 }
             }
 
+            if (optional.IsSet && optional.Value == null)
+                throw new ArgumentNullException(nameof(optional), "Property is not nullable for class MatchedRecipient.");
+
             if (id.IsSet && id.Value == null)
                 throw new ArgumentNullException(nameof(id), "Property is not nullable for class MatchedRecipient.");
 
@@ -193,7 +217,7 @@ namespace Cheqi.Sdk.Models.Generated
             if (acceptedFormats.IsSet && acceptedFormats.Value == null)
                 throw new ArgumentNullException(nameof(acceptedFormats), "Property is not nullable for class MatchedRecipient.");
 
-            return new MatchedRecipient(id, publicKey, keyAlgorithm, acceptedFormats);
+            return new MatchedRecipient(optional, id, publicKey, keyAlgorithm, acceptedFormats);
         }
 
         /// <summary>
@@ -231,6 +255,9 @@ namespace Cheqi.Sdk.Models.Generated
 
             if (matchedRecipient.AcceptedFormatsOption.IsSet && matchedRecipient.AcceptedFormats == null)
                 throw new ArgumentNullException(nameof(matchedRecipient.AcceptedFormats), "Property is required for class MatchedRecipient.");
+
+            if (matchedRecipient.OptionalOption.IsSet)
+                writer.WriteBoolean("optional", matchedRecipient.OptionalOption.Value!.Value);
 
             if (matchedRecipient.IdOption.IsSet)
                 writer.WriteString("id", matchedRecipient.Id);

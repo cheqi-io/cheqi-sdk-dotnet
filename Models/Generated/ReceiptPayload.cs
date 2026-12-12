@@ -25,7 +25,7 @@ using System.Text.Json.Serialization;
 namespace Cheqi.Sdk.Models.Generated
 {
     /// <summary>
-    /// Definitive merchant-supplied receipt values encrypted independently for each matched owner device. Cheqi never receives this object in plaintext. All monetary, tax, fiscalization, signature, sequence, and QR values must be provided by the issuer. Every new payload must satisfy the shared issuer validator, regardless of receiver formats; no financial values are inferred or repaired.
+    /// Definitive merchant-supplied receipt values encrypted independently for each recipient or for a download. Cheqi never receives this object in plaintext. All monetary, tax, fiscalization, signature, sequence, and QR values must be provided by the issuer. Every new payload must satisfy the shared issuer validator, regardless of receiver formats; no financial values are inferred or repaired.
     /// </summary>
     public partial class ReceiptPayload
     {
@@ -43,6 +43,7 @@ namespace Cheqi.Sdk.Models.Generated
         /// <param name="products">Issuer-supplied receipt line items. Each line must have exactly one VAT entry with an explicit category and tax amount, including zero tax.</param>
         /// <param name="taxes">Issuer-supplied VAT breakdown, including zero tax. Each entry must state category, rate, taxableAmount and amount.</param>
         /// <param name="paymentDetails">paymentDetails</param>
+        /// <param name="supplierParty">supplierParty</param>
         /// <param name="identifiers">Additional issuer-supplied receipt references.</param>
         /// <param name="totalDiscountAmount">Issuer-supplied sum of the receipt-level discounts. Cheqi never calculates or fills in this value; it only checks it against the discounts. Required whenever receipt-level discounts are present.</param>
         /// <param name="totalChargeAmount">Issuer-supplied sum of the receipt-level charges. Cheqi never calculates or fills in this value; it only checks it against the charges. Required whenever receipt-level charges are present.</param>
@@ -54,7 +55,7 @@ namespace Cheqi.Sdk.Models.Generated
         /// <param name="barcodes">Issuer-supplied receipt-level barcodes or QR-code payloads.</param>
         /// <param name="jurisdictionalData">jurisdictionalData</param>
         [JsonConstructor]
-        public ReceiptPayload(string documentNumber, DateTimeOffset issueDate, string currency, decimal receiptSubtotal, decimal totalBeforeTax, decimal totalTaxAmount, decimal totalAmount, bool taxesApplied, List<Product> products, List<Tax> taxes, PaymentDetails paymentDetails, Option<List<Identifier>?> identifiers = default, Option<decimal?> totalDiscountAmount = default, Option<decimal?> totalChargeAmount = default, Option<List<Discount>?> discounts = default, Option<List<Charge>?> charges = default, Option<DateTimeOffset?> transactionDate = default, Option<DateTimeOffset?> purchaseDate = default, Option<Period?> period = default, Option<List<Barcode>?> barcodes = default, Option<JurisdictionalData?> jurisdictionalData = default)
+        public ReceiptPayload(string documentNumber, DateTimeOffset issueDate, string currency, decimal receiptSubtotal, decimal totalBeforeTax, decimal totalTaxAmount, decimal totalAmount, bool taxesApplied, List<Product> products, List<Tax> taxes, PaymentDetails paymentDetails, Option<ReceiptSupplierParty?> supplierParty = default, Option<List<Identifier>?> identifiers = default, Option<decimal?> totalDiscountAmount = default, Option<decimal?> totalChargeAmount = default, Option<List<Discount>?> discounts = default, Option<List<Charge>?> charges = default, Option<DateTimeOffset?> transactionDate = default, Option<DateTimeOffset?> purchaseDate = default, Option<Period?> period = default, Option<List<Barcode>?> barcodes = default, Option<JurisdictionalData?> jurisdictionalData = default)
         {
             DocumentNumber = documentNumber;
             IssueDate = issueDate;
@@ -67,6 +68,7 @@ namespace Cheqi.Sdk.Models.Generated
             Products = products;
             Taxes = taxes;
             PaymentDetails = paymentDetails;
+            SupplierPartyOption = supplierParty;
             IdentifiersOption = identifiers;
             TotalDiscountAmountOption = totalDiscountAmount;
             TotalChargeAmountOption = totalChargeAmount;
@@ -159,6 +161,19 @@ namespace Cheqi.Sdk.Models.Generated
         /// </summary>
         [JsonPropertyName("paymentDetails")]
         public PaymentDetails PaymentDetails { get; set; }
+
+        /// <summary>
+        /// Used to track the state of SupplierParty
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<ReceiptSupplierParty?> SupplierPartyOption { get; private set; }
+
+        /// <summary>
+        /// Gets or Sets SupplierParty
+        /// </summary>
+        [JsonPropertyName("supplierParty")]
+        public ReceiptSupplierParty? SupplierParty { get { return this.SupplierPartyOption; } set { this.SupplierPartyOption = new(value); } }
 
         /// <summary>
         /// Used to track the state of Identifiers
@@ -319,6 +334,7 @@ namespace Cheqi.Sdk.Models.Generated
             sb.Append("  Products: ").Append(Products).Append("\n");
             sb.Append("  Taxes: ").Append(Taxes).Append("\n");
             sb.Append("  PaymentDetails: ").Append(PaymentDetails).Append("\n");
+            sb.Append("  SupplierParty: ").Append(SupplierParty).Append("\n");
             sb.Append("  Identifiers: ").Append(Identifiers).Append("\n");
             sb.Append("  TotalDiscountAmount: ").Append(TotalDiscountAmount).Append("\n");
             sb.Append("  TotalChargeAmount: ").Append(TotalChargeAmount).Append("\n");
@@ -382,6 +398,7 @@ namespace Cheqi.Sdk.Models.Generated
             Option<List<Product>?> products = default;
             Option<List<Tax>?> taxes = default;
             Option<PaymentDetails?> paymentDetails = default;
+            Option<ReceiptSupplierParty?> supplierParty = default;
             Option<List<Identifier>?> identifiers = default;
             Option<decimal?> totalDiscountAmount = default;
             Option<decimal?> totalChargeAmount = default;
@@ -440,6 +457,9 @@ namespace Cheqi.Sdk.Models.Generated
                             break;
                         case "paymentDetails":
                             paymentDetails = new Option<PaymentDetails?>(JsonSerializer.Deserialize<PaymentDetails>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            break;
+                        case "supplierParty":
+                            supplierParty = new Option<ReceiptSupplierParty?>(JsonSerializer.Deserialize<ReceiptSupplierParty>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
                         case "identifiers":
                             identifiers = new Option<List<Identifier>?>(JsonSerializer.Deserialize<List<Identifier>>(ref utf8JsonReader, jsonSerializerOptions)!);
@@ -543,6 +563,9 @@ namespace Cheqi.Sdk.Models.Generated
             if (paymentDetails.IsSet && paymentDetails.Value == null)
                 throw new ArgumentNullException(nameof(paymentDetails), "Property is not nullable for class ReceiptPayload.");
 
+            if (supplierParty.IsSet && supplierParty.Value == null)
+                throw new ArgumentNullException(nameof(supplierParty), "Property is not nullable for class ReceiptPayload.");
+
             if (identifiers.IsSet && identifiers.Value == null)
                 throw new ArgumentNullException(nameof(identifiers), "Property is not nullable for class ReceiptPayload.");
 
@@ -573,7 +596,7 @@ namespace Cheqi.Sdk.Models.Generated
             if (jurisdictionalData.IsSet && jurisdictionalData.Value == null)
                 throw new ArgumentNullException(nameof(jurisdictionalData), "Property is not nullable for class ReceiptPayload.");
 
-            return new ReceiptPayload(documentNumber.Value!, issueDate.Value!.Value!, currency.Value!, receiptSubtotal.Value!.Value!, totalBeforeTax.Value!.Value!, totalTaxAmount.Value!.Value!, totalAmount.Value!.Value!, taxesApplied.Value!.Value!, products.Value!, taxes.Value!, paymentDetails.Value!, identifiers, totalDiscountAmount, totalChargeAmount, discounts, charges, transactionDate, purchaseDate, period, barcodes, jurisdictionalData);
+            return new ReceiptPayload(documentNumber.Value!, issueDate.Value!.Value!, currency.Value!, receiptSubtotal.Value!.Value!, totalBeforeTax.Value!.Value!, totalTaxAmount.Value!.Value!, totalAmount.Value!.Value!, taxesApplied.Value!.Value!, products.Value!, taxes.Value!, paymentDetails.Value!, supplierParty, identifiers, totalDiscountAmount, totalChargeAmount, discounts, charges, transactionDate, purchaseDate, period, barcodes, jurisdictionalData);
         }
 
         /// <summary>
@@ -614,6 +637,9 @@ namespace Cheqi.Sdk.Models.Generated
 
             if (receiptPayload.PaymentDetails == null)
                 throw new ArgumentNullException(nameof(receiptPayload.PaymentDetails), "Property is required for class ReceiptPayload.");
+
+            if (receiptPayload.SupplierPartyOption.IsSet && receiptPayload.SupplierParty == null)
+                throw new ArgumentNullException(nameof(receiptPayload.SupplierParty), "Property is required for class ReceiptPayload.");
 
             if (receiptPayload.IdentifiersOption.IsSet && receiptPayload.Identifiers == null)
                 throw new ArgumentNullException(nameof(receiptPayload.Identifiers), "Property is required for class ReceiptPayload.");
@@ -670,6 +696,11 @@ namespace Cheqi.Sdk.Models.Generated
             JsonSerializer.Serialize(writer, receiptPayload.Taxes, jsonSerializerOptions);
             writer.WritePropertyName("paymentDetails");
             JsonSerializer.Serialize(writer, receiptPayload.PaymentDetails, jsonSerializerOptions);
+            if (receiptPayload.SupplierPartyOption.IsSet)
+            {
+                writer.WritePropertyName("supplierParty");
+                JsonSerializer.Serialize(writer, receiptPayload.SupplierParty, jsonSerializerOptions);
+            }
             if (receiptPayload.IdentifiersOption.IsSet)
             {
                 writer.WritePropertyName("identifiers");

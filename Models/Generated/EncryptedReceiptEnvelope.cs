@@ -34,7 +34,7 @@ namespace Cheqi.Sdk.Models.Generated
         /// Initializes a new instance of the <see cref="EncryptedReceiptEnvelope" /> class.
         /// </summary>
         /// <param name="matchId">Device-processing match ID returned by POST /recipient/resolve.</param>
-        /// <param name="deviceDeliveries">Independently encrypted copies of the definitive receipt payload for the matched devices.</param>
+        /// <param name="deviceDeliveries">One independently encrypted copy per matched device. Application recipients marked optional may be omitted. A sharing-only submission requires at least one eligible copy.</param>
         /// <param name="childCompanyId">Deprecated compatibility field. It may only equal the company in the authentication context and no longer grants parent-to-child issuance.</param>
         /// <param name="storeId">Optional store/location issuing the receipt. It must be owned by the company in the authentication context, which remains the legal receipt issuer.</param>
         [JsonConstructor]
@@ -57,9 +57,9 @@ namespace Cheqi.Sdk.Models.Generated
         public string MatchId { get; set; }
 
         /// <summary>
-        /// Independently encrypted copies of the definitive receipt payload for the matched devices.
+        /// One independently encrypted copy per matched device. Application recipients marked optional may be omitted. A sharing-only submission requires at least one eligible copy.
         /// </summary>
-        /// <value>Independently encrypted copies of the definitive receipt payload for the matched devices.</value>
+        /// <value>One independently encrypted copy per matched device. Application recipients marked optional may be omitted. A sharing-only submission requires at least one eligible copy.</value>
         [JsonPropertyName("deviceDeliveries")]
         public List<EncryptedReceiptPayload> DeviceDeliveries { get; set; }
 

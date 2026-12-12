@@ -35,12 +35,14 @@ namespace Cheqi.Sdk.Models.Generated
         /// <param name="downloadId">Client-generated download identifier: at least 16 CSPRNG bytes encoded as base64url without padding. Must be exactly the id embedded in the QR URL path. Resubmitting the same id with identical payload bytes is an idempotent replay.</param>
         /// <param name="ciphertext">Base64-encoded AES-256-GCM blob framed as iv || ciphertext || tag (12-byte IV, 128-bit tag) of the receipt envelope, encrypted client-side with the key from the QR URL fragment. Cheqi never receives that key and cannot decrypt this payload.</param>
         /// <param name="templateHash">Optional locally computed template hash for audit and reconciliation.</param>
+        /// <param name="storeId">Issuing store owned by the selected company. Required for a selected-store permission.</param>
         [JsonConstructor]
-        public ClientReceiptDownloadRequest(string downloadId, string ciphertext, Option<string?> templateHash = default)
+        public ClientReceiptDownloadRequest(string downloadId, string ciphertext, Option<string?> templateHash = default, Option<Guid?> storeId = default)
         {
             DownloadId = downloadId;
             Ciphertext = ciphertext;
             TemplateHashOption = templateHash;
+            StoreIdOption = storeId;
             OnCreated();
         }
 
@@ -76,6 +78,20 @@ namespace Cheqi.Sdk.Models.Generated
         public string? TemplateHash { get { return this.TemplateHashOption; } set { this.TemplateHashOption = new(value); } }
 
         /// <summary>
+        /// Used to track the state of StoreId
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<Guid?> StoreIdOption { get; private set; }
+
+        /// <summary>
+        /// Issuing store owned by the selected company. Required for a selected-store permission.
+        /// </summary>
+        /// <value>Issuing store owned by the selected company. Required for a selected-store permission.</value>
+        [JsonPropertyName("storeId")]
+        public Guid? StoreId { get { return this.StoreIdOption; } set { this.StoreIdOption = new(value); } }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -86,6 +102,7 @@ namespace Cheqi.Sdk.Models.Generated
             sb.Append("  DownloadId: ").Append(DownloadId).Append("\n");
             sb.Append("  Ciphertext: ").Append(Ciphertext).Append("\n");
             sb.Append("  TemplateHash: ").Append(TemplateHash).Append("\n");
+            sb.Append("  StoreId: ").Append(StoreId).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -116,6 +133,7 @@ namespace Cheqi.Sdk.Models.Generated
             Option<string?> downloadId = default;
             Option<string?> ciphertext = default;
             Option<string?> templateHash = default;
+            Option<Guid?> storeId = default;
 
             while (utf8JsonReader.Read())
             {
@@ -141,6 +159,9 @@ namespace Cheqi.Sdk.Models.Generated
                         case "templateHash":
                             templateHash = new Option<string?>(utf8JsonReader.GetString());
                             break;
+                        case "storeId":
+                            storeId = new Option<Guid?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (Guid?)null : utf8JsonReader.GetGuid());
+                            break;
                         default:
                             break;
                     }
@@ -159,7 +180,10 @@ namespace Cheqi.Sdk.Models.Generated
             if (ciphertext.IsSet && ciphertext.Value == null)
                 throw new ArgumentNullException(nameof(ciphertext), "Property is not nullable for class ClientReceiptDownloadRequest.");
 
-            return new ClientReceiptDownloadRequest(downloadId.Value!, ciphertext.Value!, templateHash);
+            if (storeId.IsSet && storeId.Value == null)
+                throw new ArgumentNullException(nameof(storeId), "Property is not nullable for class ClientReceiptDownloadRequest.");
+
+            return new ClientReceiptDownloadRequest(downloadId.Value!, ciphertext.Value!, templateHash, storeId);
         }
 
         /// <summary>
@@ -201,6 +225,9 @@ namespace Cheqi.Sdk.Models.Generated
                     writer.WriteString("templateHash", clientReceiptDownloadRequest.TemplateHash);
                 else
                     writer.WriteNull("templateHash");
+
+            if (clientReceiptDownloadRequest.StoreIdOption.IsSet)
+                writer.WriteString("storeId", clientReceiptDownloadRequest.StoreIdOption.Value!.Value);
         }
     }
 }

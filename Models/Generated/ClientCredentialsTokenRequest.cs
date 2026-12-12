@@ -36,7 +36,7 @@ namespace Cheqi.Sdk.Models.Generated
         /// <param name="grantType">OAuth grant type</param>
         /// <param name="clientId">Client application identifier</param>
         /// <param name="clientSecret">Client application secret</param>
-        /// <param name="grantId">Explicit Company Grant to use</param>
+        /// <param name="grantId">Company permission for a company-bound token. Applications enabled for POS authentication by Cheqi may omit this field for a shared token with any subset of receipt:issue, company:read, store:read and store:manage.</param>
         [JsonConstructor]
         public ClientCredentialsTokenRequest(Option<string?> scope = default, Option<GrantTypeEnum?> grantType = default, Option<string?> clientId = default, Option<string?> clientSecret = default, Option<Guid?> grantId = default)
         {
@@ -171,9 +171,9 @@ namespace Cheqi.Sdk.Models.Generated
         public Option<Guid?> GrantIdOption { get; private set; }
 
         /// <summary>
-        /// Explicit Company Grant to use
+        /// Company permission for a company-bound token. Applications enabled for POS authentication by Cheqi may omit this field for a shared token with any subset of receipt:issue, company:read, store:read and store:manage.
         /// </summary>
-        /// <value>Explicit Company Grant to use</value>
+        /// <value>Company permission for a company-bound token. Applications enabled for POS authentication by Cheqi may omit this field for a shared token with any subset of receipt:issue, company:read, store:read and store:manage.</value>
         /* <example>9f5968f2-93b7-4b4e-a1c3-7220a92f7d98</example> */
         [JsonPropertyName("grant_id")]
         public Guid? GrantId { get { return this.GrantIdOption; } set { this.GrantIdOption = new(value); } }

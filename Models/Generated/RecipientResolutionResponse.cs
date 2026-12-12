@@ -32,6 +32,7 @@ namespace Cheqi.Sdk.Models.Generated
         /// <summary>
         /// Initializes a new instance of the <see cref="RecipientResolutionResponse" /> class.
         /// </summary>
+        /// <param name="supplierParty">supplierParty</param>
         /// <param name="routeFound">Indicates if Cheqi found a delivery route for the receipt</param>
         /// <param name="deliveryRouteType">The selected receipt delivery route</param>
         /// <param name="matchId">The unique identifier for the matching process</param>
@@ -40,8 +41,9 @@ namespace Cheqi.Sdk.Models.Generated
         /// <param name="buyerCountryCode">The country code of the buyer</param>
         /// <param name="buyerType">buyerType</param>
         [JsonConstructor]
-        public RecipientResolutionResponse(Option<bool?> routeFound = default, Option<DeliveryRouteTypeEnum?> deliveryRouteType = default, Option<string?> matchId = default, Option<List<MatchedRecipient>?> recipients = default, Option<DateTimeOffset?> expiresAt = default, Option<string?> buyerCountryCode = default, Option<BuyerType?> buyerType = default)
+        public RecipientResolutionResponse(Option<ReceiptSupplierParty?> supplierParty = default, Option<bool?> routeFound = default, Option<DeliveryRouteTypeEnum?> deliveryRouteType = default, Option<string?> matchId = default, Option<List<MatchedRecipient>?> recipients = default, Option<DateTimeOffset?> expiresAt = default, Option<string?> buyerCountryCode = default, Option<BuyerType?> buyerType = default)
         {
+            SupplierPartyOption = supplierParty;
             RouteFoundOption = routeFound;
             DeliveryRouteTypeOption = deliveryRouteType;
             MatchIdOption = matchId;
@@ -164,6 +166,19 @@ namespace Cheqi.Sdk.Models.Generated
         public BuyerType? BuyerType { get { return this.BuyerTypeOption; } set { this.BuyerTypeOption = new(value); } }
 
         /// <summary>
+        /// Used to track the state of SupplierParty
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<ReceiptSupplierParty?> SupplierPartyOption { get; private set; }
+
+        /// <summary>
+        /// Gets or Sets SupplierParty
+        /// </summary>
+        [JsonPropertyName("supplierParty")]
+        public ReceiptSupplierParty? SupplierParty { get { return this.SupplierPartyOption; } set { this.SupplierPartyOption = new(value); } }
+
+        /// <summary>
         /// Used to track the state of RouteFound
         /// </summary>
         [JsonIgnore]
@@ -244,6 +259,7 @@ namespace Cheqi.Sdk.Models.Generated
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class RecipientResolutionResponse {\n");
+            sb.Append("  SupplierParty: ").Append(SupplierParty).Append("\n");
             sb.Append("  RouteFound: ").Append(RouteFound).Append("\n");
             sb.Append("  DeliveryRouteType: ").Append(DeliveryRouteType).Append("\n");
             sb.Append("  MatchId: ").Append(MatchId).Append("\n");
@@ -283,6 +299,7 @@ namespace Cheqi.Sdk.Models.Generated
 
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
 
+            Option<ReceiptSupplierParty?> supplierParty = default;
             Option<bool?> routeFound = default;
             Option<RecipientResolutionResponse.DeliveryRouteTypeEnum?> deliveryRouteType = default;
             Option<string?> matchId = default;
@@ -306,6 +323,9 @@ namespace Cheqi.Sdk.Models.Generated
 
                     switch (localVarJsonPropertyName)
                     {
+                        case "supplierParty":
+                            supplierParty = new Option<ReceiptSupplierParty?>(JsonSerializer.Deserialize<ReceiptSupplierParty>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            break;
                         case "routeFound":
                             routeFound = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
                             break;
@@ -337,6 +357,9 @@ namespace Cheqi.Sdk.Models.Generated
                 }
             }
 
+            if (supplierParty.IsSet && supplierParty.Value == null)
+                throw new ArgumentNullException(nameof(supplierParty), "Property is not nullable for class RecipientResolutionResponse.");
+
             if (routeFound.IsSet && routeFound.Value == null)
                 throw new ArgumentNullException(nameof(routeFound), "Property is not nullable for class RecipientResolutionResponse.");
 
@@ -358,7 +381,7 @@ namespace Cheqi.Sdk.Models.Generated
             if (buyerType.IsSet && buyerType.Value == null)
                 throw new ArgumentNullException(nameof(buyerType), "Property is not nullable for class RecipientResolutionResponse.");
 
-            return new RecipientResolutionResponse(routeFound, deliveryRouteType, matchId, recipients, expiresAt, buyerCountryCode, buyerType);
+            return new RecipientResolutionResponse(supplierParty, routeFound, deliveryRouteType, matchId, recipients, expiresAt, buyerCountryCode, buyerType);
         }
 
         /// <summary>
@@ -385,6 +408,9 @@ namespace Cheqi.Sdk.Models.Generated
         /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, RecipientResolutionResponse recipientResolutionResponse, JsonSerializerOptions jsonSerializerOptions)
         {
+            if (recipientResolutionResponse.SupplierPartyOption.IsSet && recipientResolutionResponse.SupplierParty == null)
+                throw new ArgumentNullException(nameof(recipientResolutionResponse.SupplierParty), "Property is required for class RecipientResolutionResponse.");
+
             if (recipientResolutionResponse.MatchIdOption.IsSet && recipientResolutionResponse.MatchId == null)
                 throw new ArgumentNullException(nameof(recipientResolutionResponse.MatchId), "Property is required for class RecipientResolutionResponse.");
 
@@ -394,6 +420,11 @@ namespace Cheqi.Sdk.Models.Generated
             if (recipientResolutionResponse.BuyerCountryCodeOption.IsSet && recipientResolutionResponse.BuyerCountryCode == null)
                 throw new ArgumentNullException(nameof(recipientResolutionResponse.BuyerCountryCode), "Property is required for class RecipientResolutionResponse.");
 
+            if (recipientResolutionResponse.SupplierPartyOption.IsSet)
+            {
+                writer.WritePropertyName("supplierParty");
+                JsonSerializer.Serialize(writer, recipientResolutionResponse.SupplierParty, jsonSerializerOptions);
+            }
             if (recipientResolutionResponse.RouteFoundOption.IsSet)
                 writer.WriteBoolean("routeFound", recipientResolutionResponse.RouteFoundOption.Value!.Value);
 
