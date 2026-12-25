@@ -5,6 +5,7 @@ using Cheqi.Sdk.Decryption;
 using Cheqi.Sdk.Download;
 using Cheqi.Sdk.Encryption;
 using Cheqi.Sdk.Http;
+using Cheqi.Sdk.Invoice;
 using Cheqi.Sdk.Matching;
 using Cheqi.Sdk.OAuth;
 using Cheqi.Sdk.Receipt;
@@ -30,6 +31,7 @@ public sealed class CheqiSdk : IDisposable
     public CompanyService CompanyService { get; }
     public WebhookService WebhookService { get; }
     public OAuthService OAuthService { get; }
+    public InvoiceService InvoiceService { get; }
     public VerificationService VerificationService { get; }
 
     public CheqiSdk(CheqiSdkOptions options, ILoggerFactory? loggerFactory = null, HttpClient? httpClient = null)
@@ -50,6 +52,7 @@ public sealed class CheqiSdk : IDisposable
         CompanyService = new CompanyService(ApiClient);
         WebhookService = new WebhookService(ApiClient);
         OAuthService = new OAuthService(ApiClient);
+        InvoiceService = new InvoiceService(ApiClient);
         VerificationService = new VerificationService();
     }
 

@@ -33,13 +33,14 @@ namespace Cheqi.Sdk.Models.Generated
         /// Initializes a new instance of the <see cref="CompanyAuthorizationResponse" /> class.
         /// </summary>
         /// <param name="grants">grants</param>
-        /// <param name="accessToken">Delegated access token for an approved personal receipt grant.</param>
+        /// <param name="accessToken">Delegated access token for approved personal receipt or invoice access.</param>
         /// <param name="tokenType">tokenType</param>
         /// <param name="expiresIn">expiresIn</param>
         /// <param name="refreshToken">refreshToken</param>
         /// <param name="receiptSharingGrantId">receiptSharingGrantId</param>
+        /// <param name="invoiceGrantId">Reusable buyer routing reference for the authorized invoice issuer.</param>
         [JsonConstructor]
-        public CompanyAuthorizationResponse(Option<List<CompanyGrantMetadataResponse>?> grants = default, Option<string?> accessToken = default, Option<string?> tokenType = default, Option<long?> expiresIn = default, Option<string?> refreshToken = default, Option<Guid?> receiptSharingGrantId = default)
+        public CompanyAuthorizationResponse(Option<List<CompanyGrantMetadataResponse>?> grants = default, Option<string?> accessToken = default, Option<string?> tokenType = default, Option<long?> expiresIn = default, Option<string?> refreshToken = default, Option<Guid?> receiptSharingGrantId = default, Option<Guid?> invoiceGrantId = default)
         {
             GrantsOption = grants;
             AccessTokenOption = accessToken;
@@ -47,6 +48,7 @@ namespace Cheqi.Sdk.Models.Generated
             ExpiresInOption = expiresIn;
             RefreshTokenOption = refreshToken;
             ReceiptSharingGrantIdOption = receiptSharingGrantId;
+            InvoiceGrantIdOption = invoiceGrantId;
             OnCreated();
         }
 
@@ -73,9 +75,9 @@ namespace Cheqi.Sdk.Models.Generated
         public Option<string?> AccessTokenOption { get; private set; }
 
         /// <summary>
-        /// Delegated access token for an approved personal receipt grant.
+        /// Delegated access token for approved personal receipt or invoice access.
         /// </summary>
-        /// <value>Delegated access token for an approved personal receipt grant.</value>
+        /// <value>Delegated access token for approved personal receipt or invoice access.</value>
         [JsonPropertyName("access_token")]
         public string? AccessToken { get { return this.AccessTokenOption; } set { this.AccessTokenOption = new(value); } }
 
@@ -132,6 +134,20 @@ namespace Cheqi.Sdk.Models.Generated
         public Guid? ReceiptSharingGrantId { get { return this.ReceiptSharingGrantIdOption; } set { this.ReceiptSharingGrantIdOption = new(value); } }
 
         /// <summary>
+        /// Used to track the state of InvoiceGrantId
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<Guid?> InvoiceGrantIdOption { get; private set; }
+
+        /// <summary>
+        /// Reusable buyer routing reference for the authorized invoice issuer.
+        /// </summary>
+        /// <value>Reusable buyer routing reference for the authorized invoice issuer.</value>
+        [JsonPropertyName("invoice_grant_id")]
+        public Guid? InvoiceGrantId { get { return this.InvoiceGrantIdOption; } set { this.InvoiceGrantIdOption = new(value); } }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -145,6 +161,7 @@ namespace Cheqi.Sdk.Models.Generated
             sb.Append("  ExpiresIn: ").Append(ExpiresIn).Append("\n");
             sb.Append("  RefreshToken: ").Append(RefreshToken).Append("\n");
             sb.Append("  ReceiptSharingGrantId: ").Append(ReceiptSharingGrantId).Append("\n");
+            sb.Append("  InvoiceGrantId: ").Append(InvoiceGrantId).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -178,6 +195,7 @@ namespace Cheqi.Sdk.Models.Generated
             Option<long?> expiresIn = default;
             Option<string?> refreshToken = default;
             Option<Guid?> receiptSharingGrantId = default;
+            Option<Guid?> invoiceGrantId = default;
 
             while (utf8JsonReader.Read())
             {
@@ -212,6 +230,9 @@ namespace Cheqi.Sdk.Models.Generated
                         case "receipt_sharing_grant_id":
                             receiptSharingGrantId = new Option<Guid?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (Guid?)null : utf8JsonReader.GetGuid());
                             break;
+                        case "invoice_grant_id":
+                            invoiceGrantId = new Option<Guid?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (Guid?)null : utf8JsonReader.GetGuid());
+                            break;
                         default:
                             break;
                     }
@@ -236,7 +257,10 @@ namespace Cheqi.Sdk.Models.Generated
             if (receiptSharingGrantId.IsSet && receiptSharingGrantId.Value == null)
                 throw new ArgumentNullException(nameof(receiptSharingGrantId), "Property is not nullable for class CompanyAuthorizationResponse.");
 
-            return new CompanyAuthorizationResponse(grants, accessToken, tokenType, expiresIn, refreshToken, receiptSharingGrantId);
+            if (invoiceGrantId.IsSet && invoiceGrantId.Value == null)
+                throw new ArgumentNullException(nameof(invoiceGrantId), "Property is not nullable for class CompanyAuthorizationResponse.");
+
+            return new CompanyAuthorizationResponse(grants, accessToken, tokenType, expiresIn, refreshToken, receiptSharingGrantId, invoiceGrantId);
         }
 
         /// <summary>
@@ -297,6 +321,9 @@ namespace Cheqi.Sdk.Models.Generated
 
             if (companyAuthorizationResponse.ReceiptSharingGrantIdOption.IsSet)
                 writer.WriteString("receipt_sharing_grant_id", companyAuthorizationResponse.ReceiptSharingGrantIdOption.Value!.Value);
+
+            if (companyAuthorizationResponse.InvoiceGrantIdOption.IsSet)
+                writer.WriteString("invoice_grant_id", companyAuthorizationResponse.InvoiceGrantIdOption.Value!.Value);
         }
     }
 }

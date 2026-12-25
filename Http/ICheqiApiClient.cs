@@ -17,6 +17,10 @@ public interface ICheqiApiClient : IDisposable
     Task<ReceiptSubmissionResponse> SubmitEncryptedCreditNoteAsync(EncryptedCreditNoteEnvelope request, RequestOptions? options = null, CancellationToken cancellationToken = default);
     Task<ClientReceiptDownloadResponse> UploadEncryptedDownloadReceiptAsync(ClientReceiptDownloadRequest request, RequestOptions? options = null, CancellationToken cancellationToken = default);
     Task SendReceiptViaEmailAsync(string customerEmail, CheqiReceipt receipt, RequestOptions? options = null, CancellationToken cancellationToken = default);
+    /// <summary>Confirms that the issuer received the full payment for an invoice.</summary>
+    Task ConfirmInvoicePaymentAsync(string cheqiReceiptId, ConfirmInvoicePaymentRequest request, RequestOptions? options = null, CancellationToken cancellationToken = default);
+    /// <summary>Withdraws an earlier payment confirmation.</summary>
+    Task WithdrawInvoicePaymentAsync(string cheqiReceiptId, RequestOptions? options = null, CancellationToken cancellationToken = default);
     Task<StoreDTO> CreateStoreAsync(Guid companyId, CreateStoreRequest request, RequestOptions? options = null, CancellationToken cancellationToken = default);
     Task<InviteEmployeesResponse> InviteUsersAsync(Guid companyId, List<string> emails, bool? resendPending = null, RequestOptions? options = null, CancellationToken cancellationToken = default);
     Task<List<DestinationResponse>> ListReceiptDestinationsAsync(RequestOptions? options = null, CancellationToken cancellationToken = default);

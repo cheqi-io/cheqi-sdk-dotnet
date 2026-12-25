@@ -67,7 +67,7 @@ public sealed class CheqiApiClient : ICheqiApiClient
 
         if (!_httpClient.DefaultRequestHeaders.UserAgent.Any())
         {
-            _httpClient.DefaultRequestHeaders.UserAgent.ParseAdd("CheqiSDK/3.1.0");
+            _httpClient.DefaultRequestHeaders.UserAgent.ParseAdd("CheqiSDK/3.2.0");
         }
     }
 
@@ -141,6 +141,26 @@ public sealed class CheqiApiClient : ICheqiApiClient
         if (path is Endpoints.ReceiptEncrypted or Endpoints.CreditNoteEncrypted)
             request.Options.Set(RetryHandler.DisableRetries, true);
         return await SendAsync<T>(request, options, cancellationToken).ConfigureAwait(false);
+    }
+
+    public async Task ConfirmInvoicePaymentAsync(string cheqiReceiptId, ConfirmInvoicePaymentRequest confirmation, RequestOptions? options = null, CancellationToken cancellationToken = default)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(cheqiReceiptId);
+        ArgumentNullException.ThrowIfNull(confirmation);
+        options ??= RequestOptions.Default;
+        using var request = new HttpRequestMessage(HttpMethod.Put, Endpoints.InvoicePayment(cheqiReceiptId));
+        Authorize(request, options);
+        request.Content = CreateJsonContent(confirmation);
+        await SendAsync(request, options, cancellationToken).ConfigureAwait(false);
+    }
+
+    public async Task WithdrawInvoicePaymentAsync(string cheqiReceiptId, RequestOptions? options = null, CancellationToken cancellationToken = default)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(cheqiReceiptId);
+        options ??= RequestOptions.Default;
+        using var request = new HttpRequestMessage(HttpMethod.Delete, Endpoints.InvoicePayment(cheqiReceiptId));
+        Authorize(request, options);
+        await SendAsync(request, options, cancellationToken).ConfigureAwait(false);
     }
 
     public async Task<StoreDTO> CreateStoreAsync(

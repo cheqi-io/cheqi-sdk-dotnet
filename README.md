@@ -1,10 +1,12 @@
 # Cheqi .NET SDK
 
-The .NET SDK provides the same receipt issuance, encrypted downloads, match recovery, credit-note issuance, decryption, verification, and store management as the Java SDK 3.3.0. Its APIs use `Task`, cancellation tokens, `Guid` identifiers, `decimal` amounts, `System.Text.Json`, dependency injection, and `Microsoft.Extensions.Logging`.
+The .NET SDK provides the same receipt issuance, encrypted downloads, match recovery, credit-note issuance, decryption, verification, and store management as the Java SDK 3.4.0. Its APIs use `Task`, cancellation tokens, `Guid` identifiers, `decimal` amounts, `System.Text.Json`, dependency injection, and `Microsoft.Extensions.Logging`.
 
 Version 2.0 is a breaking migration from the old server-generated template flow. The library targets .NET 8 and is tested on .NET 8 and .NET 10.
 
 ## Installation and initialization
+
+Version 3.2.0 sends unpaid invoices to buyers who approved you and confirms their payment. `MatchedRecipient.AcceptedFormats` is removed because the API no longer returns it.
 
 Version 3.1.0 embeds the matched seller in encrypted receipts and credit notes.
 
@@ -14,7 +16,7 @@ encrypted receipt payloads are decimal strings, matching Java; caller-owned
 models are not modified.
 
 ```sh
-dotnet add package cheqi-sdk --version 3.1.0
+dotnet add package cheqi-sdk --version 3.2.0
 ```
 
 ```csharp
@@ -123,6 +125,33 @@ var result = await sdk.ReceiptService.IssueReceiptAsync(
 The SDK resolves a route, serializes the definitive values you supply, independently encrypts the same payload for each matched recipient with AES-256-GCM and RSA-OAEP-SHA256, and submits only ciphertext. It performs no receipt calculations or template enrichment. An accepted job can still be awaiting device processing; `result.Status` reports that backend status.
 
 Pairing codes, card PARs, payment accounts, email addresses, and original Cheqi receipt IDs can identify customers. A payment type alone is valid anonymous payment context and can resolve a download fallback.
+
+## Send an unpaid invoice
+
+An unpaid invoice is a normal receipt with an amount still due. The buyer approves you once through Cheqi OAuth with the `invoice:send` scope. Exchanging the authorization code returns `invoice_grant_id`. Store it and use it, without other identifiers, for every invoice to that buyer.
+
+```csharp
+var invoice = await sdk.ReceiptService.IssueReceiptAsync(
+    new IdentificationDetails { InvoiceGrantId = invoiceGrantId }, receiptPayload);
+```
+
+Set these payment details:
+
+- `PaidAmount` and `AmountDue`: what was paid and what is still due.
+- `PaymentMeansCode` `58` (SEPA transfer) or `30` (bank transfer), with your IBAN in `AccountIdentifier`.
+- `DueDate`, and `PaymentTerms` for extra conditions.
+- `PaymentUrl`: an optional HTTPS payment link. Buyers see it alongside your IBAN.
+
+Issuance fails with a customer-not-found error if the buyer withdrew approval or has no wallet or app that can receive invoices.
+
+When you have received the full payment, confirm it so the buyer sees the invoice as paid. Do not send a second receipt. Both calls are safe to repeat.
+
+```csharp
+await sdk.InvoiceService.ConfirmPaymentAsync(invoice.CheqiReceiptId!, new DateOnly(2027, 1, 28));
+
+// After a reversal or a mistake:
+await sdk.InvoiceService.WithdrawPaymentAsync(invoice.CheqiReceiptId!);
+```
 
 ## Outcomes and recovery
 
