@@ -27,10 +27,10 @@ namespace Cheqi.Sdk.Models.Generated
     /// <summary>
     /// One supplier payload and an independently encrypted buyer profile for a company destination. Decrypt each object locally. The supplier party snapshot is a fallback for older payloads.
     /// </summary>
-    public partial class SourceInboxDelivery
+    public partial class OriginalReceiptDelivery
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="SourceInboxDelivery" /> class.
+        /// Initializes a new instance of the <see cref="OriginalReceiptDelivery" /> class.
         /// </summary>
         /// <param name="deliveryId">deliveryId</param>
         /// <param name="destinationId">destinationId</param>
@@ -50,7 +50,7 @@ namespace Cheqi.Sdk.Models.Generated
         /// <param name="createdAt">createdAt</param>
         /// <param name="expiresAt">expiresAt</param>
         [JsonConstructor]
-        public SourceInboxDelivery(Option<Guid?> deliveryId = default, Option<Guid?> destinationId = default, Option<string?> cheqiReceiptId = default, Option<Guid?> receiptUuid = default, Option<DocumentType?> documentType = default, Option<string?> parentCheqiReceiptId = default, Option<Guid?> supplierPartyId = default, Option<ReceiptSupplierParty?> supplierParty = default, Option<Guid?> storeId = default, Option<StoreDTO?> store = default, Option<string?> publicKey = default, Option<string?> recipientKeyAlgorithm = default, Option<ReceiptSourceEnvelope?> envelope = default, Option<Guid?> enrollmentId = default, Option<long?> customerRevision = default, Option<DateTimeOffset?> createdAt = default, Option<DateTimeOffset?> expiresAt = default)
+        public OriginalReceiptDelivery(Option<Guid?> deliveryId = default, Option<Guid?> destinationId = default, Option<string?> cheqiReceiptId = default, Option<Guid?> receiptUuid = default, Option<DocumentType?> documentType = default, Option<string?> parentCheqiReceiptId = default, Option<Guid?> supplierPartyId = default, Option<ReceiptSupplierParty?> supplierParty = default, Option<Guid?> storeId = default, Option<StoreDTO?> store = default, Option<string?> publicKey = default, Option<string?> recipientKeyAlgorithm = default, Option<ReceiptSourceEnvelope?> envelope = default, Option<Guid?> enrollmentId = default, Option<long?> customerRevision = default, Option<DateTimeOffset?> createdAt = default, Option<DateTimeOffset?> expiresAt = default)
         {
             DeliveryIdOption = deliveryId;
             DestinationIdOption = destinationId;
@@ -303,7 +303,7 @@ namespace Cheqi.Sdk.Models.Generated
         public override string ToString()
         {
             StringBuilder sb = new StringBuilder();
-            sb.Append("class SourceInboxDelivery {\n");
+            sb.Append("class OriginalReceiptDelivery {\n");
             sb.Append("  DeliveryId: ").Append(DeliveryId).Append("\n");
             sb.Append("  DestinationId: ").Append(DestinationId).Append("\n");
             sb.Append("  CheqiReceiptId: ").Append(CheqiReceiptId).Append("\n");
@@ -327,9 +327,9 @@ namespace Cheqi.Sdk.Models.Generated
     }
 
     /// <summary>
-    /// A Json converter for type <see cref="SourceInboxDelivery" />
+    /// A Json converter for type <see cref="OriginalReceiptDelivery" />
     /// </summary>
-    public class SourceInboxDeliveryJsonConverter : JsonConverter<SourceInboxDelivery>
+    public class OriginalReceiptDeliveryJsonConverter : JsonConverter<OriginalReceiptDelivery>
     {
         /// <summary>
         /// The format to use to serialize CreatedAt
@@ -342,14 +342,14 @@ namespace Cheqi.Sdk.Models.Generated
         public static string ExpiresAtFormat { get; set; } = "yyyy'-'MM'-'dd'T'HH':'mm':'ss'.'fffffffK";
 
         /// <summary>
-        /// Deserializes json to <see cref="SourceInboxDelivery" />
+        /// Deserializes json to <see cref="OriginalReceiptDelivery" />
         /// </summary>
         /// <param name="utf8JsonReader"></param>
         /// <param name="typeToConvert"></param>
         /// <param name="jsonSerializerOptions"></param>
         /// <returns></returns>
         /// <exception cref="JsonException"></exception>
-        public override SourceInboxDelivery Read(ref Utf8JsonReader utf8JsonReader, Type typeToConvert, JsonSerializerOptions jsonSerializerOptions)
+        public override OriginalReceiptDelivery Read(ref Utf8JsonReader utf8JsonReader, Type typeToConvert, JsonSerializerOptions jsonSerializerOptions)
         {
             int currentDepth = utf8JsonReader.CurrentDepth;
 
@@ -451,170 +451,170 @@ namespace Cheqi.Sdk.Models.Generated
             }
 
             if (deliveryId.IsSet && deliveryId.Value == null)
-                throw new ArgumentNullException(nameof(deliveryId), "Property is not nullable for class SourceInboxDelivery.");
+                throw new ArgumentNullException(nameof(deliveryId), "Property is not nullable for class OriginalReceiptDelivery.");
 
             if (destinationId.IsSet && destinationId.Value == null)
-                throw new ArgumentNullException(nameof(destinationId), "Property is not nullable for class SourceInboxDelivery.");
+                throw new ArgumentNullException(nameof(destinationId), "Property is not nullable for class OriginalReceiptDelivery.");
 
             if (cheqiReceiptId.IsSet && cheqiReceiptId.Value == null)
-                throw new ArgumentNullException(nameof(cheqiReceiptId), "Property is not nullable for class SourceInboxDelivery.");
+                throw new ArgumentNullException(nameof(cheqiReceiptId), "Property is not nullable for class OriginalReceiptDelivery.");
 
             if (receiptUuid.IsSet && receiptUuid.Value == null)
-                throw new ArgumentNullException(nameof(receiptUuid), "Property is not nullable for class SourceInboxDelivery.");
+                throw new ArgumentNullException(nameof(receiptUuid), "Property is not nullable for class OriginalReceiptDelivery.");
 
             if (documentType.IsSet && documentType.Value == null)
-                throw new ArgumentNullException(nameof(documentType), "Property is not nullable for class SourceInboxDelivery.");
+                throw new ArgumentNullException(nameof(documentType), "Property is not nullable for class OriginalReceiptDelivery.");
 
             if (parentCheqiReceiptId.IsSet && parentCheqiReceiptId.Value == null)
-                throw new ArgumentNullException(nameof(parentCheqiReceiptId), "Property is not nullable for class SourceInboxDelivery.");
+                throw new ArgumentNullException(nameof(parentCheqiReceiptId), "Property is not nullable for class OriginalReceiptDelivery.");
 
             if (supplierPartyId.IsSet && supplierPartyId.Value == null)
-                throw new ArgumentNullException(nameof(supplierPartyId), "Property is not nullable for class SourceInboxDelivery.");
+                throw new ArgumentNullException(nameof(supplierPartyId), "Property is not nullable for class OriginalReceiptDelivery.");
 
             if (supplierParty.IsSet && supplierParty.Value == null)
-                throw new ArgumentNullException(nameof(supplierParty), "Property is not nullable for class SourceInboxDelivery.");
+                throw new ArgumentNullException(nameof(supplierParty), "Property is not nullable for class OriginalReceiptDelivery.");
 
             if (storeId.IsSet && storeId.Value == null)
-                throw new ArgumentNullException(nameof(storeId), "Property is not nullable for class SourceInboxDelivery.");
+                throw new ArgumentNullException(nameof(storeId), "Property is not nullable for class OriginalReceiptDelivery.");
 
             if (store.IsSet && store.Value == null)
-                throw new ArgumentNullException(nameof(store), "Property is not nullable for class SourceInboxDelivery.");
+                throw new ArgumentNullException(nameof(store), "Property is not nullable for class OriginalReceiptDelivery.");
 
             if (publicKey.IsSet && publicKey.Value == null)
-                throw new ArgumentNullException(nameof(publicKey), "Property is not nullable for class SourceInboxDelivery.");
+                throw new ArgumentNullException(nameof(publicKey), "Property is not nullable for class OriginalReceiptDelivery.");
 
             if (recipientKeyAlgorithm.IsSet && recipientKeyAlgorithm.Value == null)
-                throw new ArgumentNullException(nameof(recipientKeyAlgorithm), "Property is not nullable for class SourceInboxDelivery.");
+                throw new ArgumentNullException(nameof(recipientKeyAlgorithm), "Property is not nullable for class OriginalReceiptDelivery.");
 
             if (envelope.IsSet && envelope.Value == null)
-                throw new ArgumentNullException(nameof(envelope), "Property is not nullable for class SourceInboxDelivery.");
+                throw new ArgumentNullException(nameof(envelope), "Property is not nullable for class OriginalReceiptDelivery.");
 
             if (enrollmentId.IsSet && enrollmentId.Value == null)
-                throw new ArgumentNullException(nameof(enrollmentId), "Property is not nullable for class SourceInboxDelivery.");
+                throw new ArgumentNullException(nameof(enrollmentId), "Property is not nullable for class OriginalReceiptDelivery.");
 
             if (customerRevision.IsSet && customerRevision.Value == null)
-                throw new ArgumentNullException(nameof(customerRevision), "Property is not nullable for class SourceInboxDelivery.");
+                throw new ArgumentNullException(nameof(customerRevision), "Property is not nullable for class OriginalReceiptDelivery.");
 
             if (createdAt.IsSet && createdAt.Value == null)
-                throw new ArgumentNullException(nameof(createdAt), "Property is not nullable for class SourceInboxDelivery.");
+                throw new ArgumentNullException(nameof(createdAt), "Property is not nullable for class OriginalReceiptDelivery.");
 
             if (expiresAt.IsSet && expiresAt.Value == null)
-                throw new ArgumentNullException(nameof(expiresAt), "Property is not nullable for class SourceInboxDelivery.");
+                throw new ArgumentNullException(nameof(expiresAt), "Property is not nullable for class OriginalReceiptDelivery.");
 
-            return new SourceInboxDelivery(deliveryId, destinationId, cheqiReceiptId, receiptUuid, documentType, parentCheqiReceiptId, supplierPartyId, supplierParty, storeId, store, publicKey, recipientKeyAlgorithm, envelope, enrollmentId, customerRevision, createdAt, expiresAt);
+            return new OriginalReceiptDelivery(deliveryId, destinationId, cheqiReceiptId, receiptUuid, documentType, parentCheqiReceiptId, supplierPartyId, supplierParty, storeId, store, publicKey, recipientKeyAlgorithm, envelope, enrollmentId, customerRevision, createdAt, expiresAt);
         }
 
         /// <summary>
-        /// Serializes a <see cref="SourceInboxDelivery" />
+        /// Serializes a <see cref="OriginalReceiptDelivery" />
         /// </summary>
         /// <param name="writer"></param>
-        /// <param name="sourceInboxDelivery"></param>
+        /// <param name="originalReceiptDelivery"></param>
         /// <param name="jsonSerializerOptions"></param>
         /// <exception cref="NotImplementedException"></exception>
-        public override void Write(Utf8JsonWriter writer, SourceInboxDelivery sourceInboxDelivery, JsonSerializerOptions jsonSerializerOptions)
+        public override void Write(Utf8JsonWriter writer, OriginalReceiptDelivery originalReceiptDelivery, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
 
-            WriteProperties(writer, sourceInboxDelivery, jsonSerializerOptions);
+            WriteProperties(writer, originalReceiptDelivery, jsonSerializerOptions);
             writer.WriteEndObject();
         }
 
         /// <summary>
-        /// Serializes the properties of <see cref="SourceInboxDelivery" />
+        /// Serializes the properties of <see cref="OriginalReceiptDelivery" />
         /// </summary>
         /// <param name="writer"></param>
-        /// <param name="sourceInboxDelivery"></param>
+        /// <param name="originalReceiptDelivery"></param>
         /// <param name="jsonSerializerOptions"></param>
         /// <exception cref="NotImplementedException"></exception>
-        public void WriteProperties(Utf8JsonWriter writer, SourceInboxDelivery sourceInboxDelivery, JsonSerializerOptions jsonSerializerOptions)
+        public void WriteProperties(Utf8JsonWriter writer, OriginalReceiptDelivery originalReceiptDelivery, JsonSerializerOptions jsonSerializerOptions)
         {
-            if (sourceInboxDelivery.CheqiReceiptIdOption.IsSet && sourceInboxDelivery.CheqiReceiptId == null)
-                throw new ArgumentNullException(nameof(sourceInboxDelivery.CheqiReceiptId), "Property is required for class SourceInboxDelivery.");
+            if (originalReceiptDelivery.CheqiReceiptIdOption.IsSet && originalReceiptDelivery.CheqiReceiptId == null)
+                throw new ArgumentNullException(nameof(originalReceiptDelivery.CheqiReceiptId), "Property is required for class OriginalReceiptDelivery.");
 
-            if (sourceInboxDelivery.ParentCheqiReceiptIdOption.IsSet && sourceInboxDelivery.ParentCheqiReceiptId == null)
-                throw new ArgumentNullException(nameof(sourceInboxDelivery.ParentCheqiReceiptId), "Property is required for class SourceInboxDelivery.");
+            if (originalReceiptDelivery.ParentCheqiReceiptIdOption.IsSet && originalReceiptDelivery.ParentCheqiReceiptId == null)
+                throw new ArgumentNullException(nameof(originalReceiptDelivery.ParentCheqiReceiptId), "Property is required for class OriginalReceiptDelivery.");
 
-            if (sourceInboxDelivery.SupplierPartyOption.IsSet && sourceInboxDelivery.SupplierParty == null)
-                throw new ArgumentNullException(nameof(sourceInboxDelivery.SupplierParty), "Property is required for class SourceInboxDelivery.");
+            if (originalReceiptDelivery.SupplierPartyOption.IsSet && originalReceiptDelivery.SupplierParty == null)
+                throw new ArgumentNullException(nameof(originalReceiptDelivery.SupplierParty), "Property is required for class OriginalReceiptDelivery.");
 
-            if (sourceInboxDelivery.StoreOption.IsSet && sourceInboxDelivery.Store == null)
-                throw new ArgumentNullException(nameof(sourceInboxDelivery.Store), "Property is required for class SourceInboxDelivery.");
+            if (originalReceiptDelivery.StoreOption.IsSet && originalReceiptDelivery.Store == null)
+                throw new ArgumentNullException(nameof(originalReceiptDelivery.Store), "Property is required for class OriginalReceiptDelivery.");
 
-            if (sourceInboxDelivery.PublicKeyOption.IsSet && sourceInboxDelivery.PublicKey == null)
-                throw new ArgumentNullException(nameof(sourceInboxDelivery.PublicKey), "Property is required for class SourceInboxDelivery.");
+            if (originalReceiptDelivery.PublicKeyOption.IsSet && originalReceiptDelivery.PublicKey == null)
+                throw new ArgumentNullException(nameof(originalReceiptDelivery.PublicKey), "Property is required for class OriginalReceiptDelivery.");
 
-            if (sourceInboxDelivery.RecipientKeyAlgorithmOption.IsSet && sourceInboxDelivery.RecipientKeyAlgorithm == null)
-                throw new ArgumentNullException(nameof(sourceInboxDelivery.RecipientKeyAlgorithm), "Property is required for class SourceInboxDelivery.");
+            if (originalReceiptDelivery.RecipientKeyAlgorithmOption.IsSet && originalReceiptDelivery.RecipientKeyAlgorithm == null)
+                throw new ArgumentNullException(nameof(originalReceiptDelivery.RecipientKeyAlgorithm), "Property is required for class OriginalReceiptDelivery.");
 
-            if (sourceInboxDelivery.EnvelopeOption.IsSet && sourceInboxDelivery.Envelope == null)
-                throw new ArgumentNullException(nameof(sourceInboxDelivery.Envelope), "Property is required for class SourceInboxDelivery.");
+            if (originalReceiptDelivery.EnvelopeOption.IsSet && originalReceiptDelivery.Envelope == null)
+                throw new ArgumentNullException(nameof(originalReceiptDelivery.Envelope), "Property is required for class OriginalReceiptDelivery.");
 
-            if (sourceInboxDelivery.DeliveryIdOption.IsSet)
-                writer.WriteString("deliveryId", sourceInboxDelivery.DeliveryIdOption.Value!.Value);
+            if (originalReceiptDelivery.DeliveryIdOption.IsSet)
+                writer.WriteString("deliveryId", originalReceiptDelivery.DeliveryIdOption.Value!.Value);
 
-            if (sourceInboxDelivery.DestinationIdOption.IsSet)
-                writer.WriteString("destinationId", sourceInboxDelivery.DestinationIdOption.Value!.Value);
+            if (originalReceiptDelivery.DestinationIdOption.IsSet)
+                writer.WriteString("destinationId", originalReceiptDelivery.DestinationIdOption.Value!.Value);
 
-            if (sourceInboxDelivery.CheqiReceiptIdOption.IsSet)
-                writer.WriteString("cheqiReceiptId", sourceInboxDelivery.CheqiReceiptId);
+            if (originalReceiptDelivery.CheqiReceiptIdOption.IsSet)
+                writer.WriteString("cheqiReceiptId", originalReceiptDelivery.CheqiReceiptId);
 
-            if (sourceInboxDelivery.ReceiptUuidOption.IsSet)
-                writer.WriteString("receiptUuid", sourceInboxDelivery.ReceiptUuidOption.Value!.Value);
+            if (originalReceiptDelivery.ReceiptUuidOption.IsSet)
+                writer.WriteString("receiptUuid", originalReceiptDelivery.ReceiptUuidOption.Value!.Value);
 
-            if (sourceInboxDelivery.DocumentTypeOption.IsSet)
+            if (originalReceiptDelivery.DocumentTypeOption.IsSet)
             {
-                var documentTypeRawValue = DocumentTypeValueConverter.ToJsonValue(sourceInboxDelivery.DocumentType!.Value);
+                var documentTypeRawValue = DocumentTypeValueConverter.ToJsonValue(originalReceiptDelivery.DocumentType!.Value);
                 writer.WriteString("documentType", documentTypeRawValue);
             }
-            if (sourceInboxDelivery.ParentCheqiReceiptIdOption.IsSet)
-                writer.WriteString("parentCheqiReceiptId", sourceInboxDelivery.ParentCheqiReceiptId);
+            if (originalReceiptDelivery.ParentCheqiReceiptIdOption.IsSet)
+                writer.WriteString("parentCheqiReceiptId", originalReceiptDelivery.ParentCheqiReceiptId);
 
-            if (sourceInboxDelivery.SupplierPartyIdOption.IsSet)
-                writer.WriteString("supplierPartyId", sourceInboxDelivery.SupplierPartyIdOption.Value!.Value);
+            if (originalReceiptDelivery.SupplierPartyIdOption.IsSet)
+                writer.WriteString("supplierPartyId", originalReceiptDelivery.SupplierPartyIdOption.Value!.Value);
 
-            if (sourceInboxDelivery.SupplierPartyOption.IsSet)
+            if (originalReceiptDelivery.SupplierPartyOption.IsSet)
             {
                 writer.WritePropertyName("supplierParty");
-                JsonSerializer.Serialize(writer, sourceInboxDelivery.SupplierParty, jsonSerializerOptions);
+                JsonSerializer.Serialize(writer, originalReceiptDelivery.SupplierParty, jsonSerializerOptions);
             }
-            if (sourceInboxDelivery.StoreIdOption.IsSet)
-                writer.WriteString("storeId", sourceInboxDelivery.StoreIdOption.Value!.Value);
+            if (originalReceiptDelivery.StoreIdOption.IsSet)
+                writer.WriteString("storeId", originalReceiptDelivery.StoreIdOption.Value!.Value);
 
-            if (sourceInboxDelivery.StoreOption.IsSet)
+            if (originalReceiptDelivery.StoreOption.IsSet)
             {
                 writer.WritePropertyName("store");
-                JsonSerializer.Serialize(writer, sourceInboxDelivery.Store, jsonSerializerOptions);
+                JsonSerializer.Serialize(writer, originalReceiptDelivery.Store, jsonSerializerOptions);
             }
-            if (sourceInboxDelivery.PublicKeyOption.IsSet)
-                writer.WriteString("publicKey", sourceInboxDelivery.PublicKey);
+            if (originalReceiptDelivery.PublicKeyOption.IsSet)
+                writer.WriteString("publicKey", originalReceiptDelivery.PublicKey);
 
-            if (sourceInboxDelivery.RecipientKeyAlgorithmOption.IsSet)
-                writer.WriteString("recipientKeyAlgorithm", sourceInboxDelivery.RecipientKeyAlgorithm);
+            if (originalReceiptDelivery.RecipientKeyAlgorithmOption.IsSet)
+                writer.WriteString("recipientKeyAlgorithm", originalReceiptDelivery.RecipientKeyAlgorithm);
 
-            if (sourceInboxDelivery.EnvelopeOption.IsSet)
+            if (originalReceiptDelivery.EnvelopeOption.IsSet)
             {
                 writer.WritePropertyName("envelope");
-                JsonSerializer.Serialize(writer, sourceInboxDelivery.Envelope, jsonSerializerOptions);
+                JsonSerializer.Serialize(writer, originalReceiptDelivery.Envelope, jsonSerializerOptions);
             }
-            if (sourceInboxDelivery.EnrollmentIdOption.IsSet)
-                writer.WriteString("enrollmentId", sourceInboxDelivery.EnrollmentIdOption.Value!.Value);
+            if (originalReceiptDelivery.EnrollmentIdOption.IsSet)
+                writer.WriteString("enrollmentId", originalReceiptDelivery.EnrollmentIdOption.Value!.Value);
 
-            if (sourceInboxDelivery.CustomerRevisionOption.IsSet)
+            if (originalReceiptDelivery.CustomerRevisionOption.IsSet)
                 {
                     writer.WritePropertyName("customerRevision");
-                    JsonSerializer.Serialize(writer, sourceInboxDelivery.CustomerRevisionOption.Value!.Value, jsonSerializerOptions);
+                    JsonSerializer.Serialize(writer, originalReceiptDelivery.CustomerRevisionOption.Value!.Value, jsonSerializerOptions);
                 }
 
-            if (sourceInboxDelivery.CreatedAtOption.IsSet)
+            if (originalReceiptDelivery.CreatedAtOption.IsSet)
                 {
                     writer.WritePropertyName("createdAt");
-                    JsonSerializer.Serialize(writer, sourceInboxDelivery.CreatedAtOption.Value!.Value, jsonSerializerOptions);
+                    JsonSerializer.Serialize(writer, originalReceiptDelivery.CreatedAtOption.Value!.Value, jsonSerializerOptions);
                 }
 
-            if (sourceInboxDelivery.ExpiresAtOption.IsSet)
+            if (originalReceiptDelivery.ExpiresAtOption.IsSet)
                 {
                     writer.WritePropertyName("expiresAt");
-                    JsonSerializer.Serialize(writer, sourceInboxDelivery.ExpiresAtOption.Value!.Value, jsonSerializerOptions);
+                    JsonSerializer.Serialize(writer, originalReceiptDelivery.ExpiresAtOption.Value!.Value, jsonSerializerOptions);
                 }
         }
     }

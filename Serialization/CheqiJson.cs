@@ -86,6 +86,8 @@ public static class CheqiJson
         options.Converters.Add(new OAuthGrantCompanyResponseJsonConverter());
         options.Converters.Add(new OAuthGrantDetailsResponseJsonConverter());
         options.Converters.Add(new OAuthTokenExchangeResponseJsonConverter());
+        options.Converters.Add(new OriginalReceiptDeliveryJsonConverter());
+        options.Converters.Add(new OriginalReceiptDeliveryPageJsonConverter());
         options.Converters.Add(new PageWebhookCompanyInvitationAcceptedJsonConverter());
         options.Converters.Add(new PageableObjectJsonConverter());
         options.Converters.Add(new PartyAddressJsonConverter());
@@ -129,8 +131,6 @@ public static class CheqiJson
         options.Converters.Add(new SellingPartyJsonConverter());
         options.Converters.Add(new SortObjectJsonConverter());
         options.Converters.Add(new SourceCapabilityJsonConverter());
-        options.Converters.Add(new SourceInboxDeliveryJsonConverter());
-        options.Converters.Add(new SourceInboxPageJsonConverter());
         options.Converters.Add(new StoreDTOJsonConverter());
         options.Converters.Add(new SubmitEncryptedReceipt202ResponseJsonConverter());
         options.Converters.Add(new SupplierAddressJsonConverter());

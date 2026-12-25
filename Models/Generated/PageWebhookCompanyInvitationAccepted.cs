@@ -32,27 +32,27 @@ namespace Cheqi.Sdk.Models.Generated
         /// <summary>
         /// Initializes a new instance of the <see cref="PageWebhookCompanyInvitationAccepted" /> class.
         /// </summary>
-        /// <param name="totalPages">totalPages</param>
         /// <param name="totalElements">totalElements</param>
-        /// <param name="numberOfElements">numberOfElements</param>
+        /// <param name="totalPages">totalPages</param>
         /// <param name="pageable">pageable</param>
         /// <param name="sort">sort</param>
         /// <param name="first">first</param>
         /// <param name="last">last</param>
+        /// <param name="numberOfElements">numberOfElements</param>
         /// <param name="size">size</param>
         /// <param name="content">content</param>
         /// <param name="number">number</param>
         /// <param name="empty">empty</param>
         [JsonConstructor]
-        public PageWebhookCompanyInvitationAccepted(Option<int?> totalPages = default, Option<long?> totalElements = default, Option<int?> numberOfElements = default, Option<PageableObject?> pageable = default, Option<SortObject?> sort = default, Option<bool?> first = default, Option<bool?> last = default, Option<int?> size = default, Option<List<WebhookCompanyInvitationAccepted>?> content = default, Option<int?> number = default, Option<bool?> empty = default)
+        public PageWebhookCompanyInvitationAccepted(Option<long?> totalElements = default, Option<int?> totalPages = default, Option<PageableObject?> pageable = default, Option<SortObject?> sort = default, Option<bool?> first = default, Option<bool?> last = default, Option<int?> numberOfElements = default, Option<int?> size = default, Option<List<WebhookCompanyInvitationAccepted>?> content = default, Option<int?> number = default, Option<bool?> empty = default)
         {
-            TotalPagesOption = totalPages;
             TotalElementsOption = totalElements;
-            NumberOfElementsOption = numberOfElements;
+            TotalPagesOption = totalPages;
             PageableOption = pageable;
             SortOption = sort;
             FirstOption = first;
             LastOption = last;
+            NumberOfElementsOption = numberOfElements;
             SizeOption = size;
             ContentOption = content;
             NumberOption = number;
@@ -61,19 +61,6 @@ namespace Cheqi.Sdk.Models.Generated
         }
 
         partial void OnCreated();
-
-        /// <summary>
-        /// Used to track the state of TotalPages
-        /// </summary>
-        [JsonIgnore]
-        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-        public Option<int?> TotalPagesOption { get; private set; }
-
-        /// <summary>
-        /// Gets or Sets TotalPages
-        /// </summary>
-        [JsonPropertyName("totalPages")]
-        public int? TotalPages { get { return this.TotalPagesOption; } set { this.TotalPagesOption = new(value); } }
 
         /// <summary>
         /// Used to track the state of TotalElements
@@ -89,17 +76,17 @@ namespace Cheqi.Sdk.Models.Generated
         public long? TotalElements { get { return this.TotalElementsOption; } set { this.TotalElementsOption = new(value); } }
 
         /// <summary>
-        /// Used to track the state of NumberOfElements
+        /// Used to track the state of TotalPages
         /// </summary>
         [JsonIgnore]
         [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-        public Option<int?> NumberOfElementsOption { get; private set; }
+        public Option<int?> TotalPagesOption { get; private set; }
 
         /// <summary>
-        /// Gets or Sets NumberOfElements
+        /// Gets or Sets TotalPages
         /// </summary>
-        [JsonPropertyName("numberOfElements")]
-        public int? NumberOfElements { get { return this.NumberOfElementsOption; } set { this.NumberOfElementsOption = new(value); } }
+        [JsonPropertyName("totalPages")]
+        public int? TotalPages { get { return this.TotalPagesOption; } set { this.TotalPagesOption = new(value); } }
 
         /// <summary>
         /// Used to track the state of Pageable
@@ -152,6 +139,19 @@ namespace Cheqi.Sdk.Models.Generated
         /// </summary>
         [JsonPropertyName("last")]
         public bool? Last { get { return this.LastOption; } set { this.LastOption = new(value); } }
+
+        /// <summary>
+        /// Used to track the state of NumberOfElements
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<int?> NumberOfElementsOption { get; private set; }
+
+        /// <summary>
+        /// Gets or Sets NumberOfElements
+        /// </summary>
+        [JsonPropertyName("numberOfElements")]
+        public int? NumberOfElements { get { return this.NumberOfElementsOption; } set { this.NumberOfElementsOption = new(value); } }
 
         /// <summary>
         /// Used to track the state of Size
@@ -213,13 +213,13 @@ namespace Cheqi.Sdk.Models.Generated
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class PageWebhookCompanyInvitationAccepted {\n");
-            sb.Append("  TotalPages: ").Append(TotalPages).Append("\n");
             sb.Append("  TotalElements: ").Append(TotalElements).Append("\n");
-            sb.Append("  NumberOfElements: ").Append(NumberOfElements).Append("\n");
+            sb.Append("  TotalPages: ").Append(TotalPages).Append("\n");
             sb.Append("  Pageable: ").Append(Pageable).Append("\n");
             sb.Append("  Sort: ").Append(Sort).Append("\n");
             sb.Append("  First: ").Append(First).Append("\n");
             sb.Append("  Last: ").Append(Last).Append("\n");
+            sb.Append("  NumberOfElements: ").Append(NumberOfElements).Append("\n");
             sb.Append("  Size: ").Append(Size).Append("\n");
             sb.Append("  Content: ").Append(Content).Append("\n");
             sb.Append("  Number: ").Append(Number).Append("\n");
@@ -251,13 +251,13 @@ namespace Cheqi.Sdk.Models.Generated
 
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
 
-            Option<int?> totalPages = default;
             Option<long?> totalElements = default;
-            Option<int?> numberOfElements = default;
+            Option<int?> totalPages = default;
             Option<PageableObject?> pageable = default;
             Option<SortObject?> sort = default;
             Option<bool?> first = default;
             Option<bool?> last = default;
+            Option<int?> numberOfElements = default;
             Option<int?> size = default;
             Option<List<WebhookCompanyInvitationAccepted>?> content = default;
             Option<int?> number = default;
@@ -278,14 +278,11 @@ namespace Cheqi.Sdk.Models.Generated
 
                     switch (localVarJsonPropertyName)
                     {
-                        case "totalPages":
-                            totalPages = new Option<int?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (int?)null : utf8JsonReader.GetInt32());
-                            break;
                         case "totalElements":
                             totalElements = new Option<long?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (long?)null : utf8JsonReader.GetInt64());
                             break;
-                        case "numberOfElements":
-                            numberOfElements = new Option<int?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (int?)null : utf8JsonReader.GetInt32());
+                        case "totalPages":
+                            totalPages = new Option<int?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (int?)null : utf8JsonReader.GetInt32());
                             break;
                         case "pageable":
                             pageable = new Option<PageableObject?>(JsonSerializer.Deserialize<PageableObject>(ref utf8JsonReader, jsonSerializerOptions)!);
@@ -298,6 +295,9 @@ namespace Cheqi.Sdk.Models.Generated
                             break;
                         case "last":
                             last = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
+                            break;
+                        case "numberOfElements":
+                            numberOfElements = new Option<int?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (int?)null : utf8JsonReader.GetInt32());
                             break;
                         case "size":
                             size = new Option<int?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (int?)null : utf8JsonReader.GetInt32());
@@ -317,14 +317,11 @@ namespace Cheqi.Sdk.Models.Generated
                 }
             }
 
-            if (totalPages.IsSet && totalPages.Value == null)
-                throw new ArgumentNullException(nameof(totalPages), "Property is not nullable for class PageWebhookCompanyInvitationAccepted.");
-
             if (totalElements.IsSet && totalElements.Value == null)
                 throw new ArgumentNullException(nameof(totalElements), "Property is not nullable for class PageWebhookCompanyInvitationAccepted.");
 
-            if (numberOfElements.IsSet && numberOfElements.Value == null)
-                throw new ArgumentNullException(nameof(numberOfElements), "Property is not nullable for class PageWebhookCompanyInvitationAccepted.");
+            if (totalPages.IsSet && totalPages.Value == null)
+                throw new ArgumentNullException(nameof(totalPages), "Property is not nullable for class PageWebhookCompanyInvitationAccepted.");
 
             if (pageable.IsSet && pageable.Value == null)
                 throw new ArgumentNullException(nameof(pageable), "Property is not nullable for class PageWebhookCompanyInvitationAccepted.");
@@ -338,6 +335,9 @@ namespace Cheqi.Sdk.Models.Generated
             if (last.IsSet && last.Value == null)
                 throw new ArgumentNullException(nameof(last), "Property is not nullable for class PageWebhookCompanyInvitationAccepted.");
 
+            if (numberOfElements.IsSet && numberOfElements.Value == null)
+                throw new ArgumentNullException(nameof(numberOfElements), "Property is not nullable for class PageWebhookCompanyInvitationAccepted.");
+
             if (size.IsSet && size.Value == null)
                 throw new ArgumentNullException(nameof(size), "Property is not nullable for class PageWebhookCompanyInvitationAccepted.");
 
@@ -350,7 +350,7 @@ namespace Cheqi.Sdk.Models.Generated
             if (empty.IsSet && empty.Value == null)
                 throw new ArgumentNullException(nameof(empty), "Property is not nullable for class PageWebhookCompanyInvitationAccepted.");
 
-            return new PageWebhookCompanyInvitationAccepted(totalPages, totalElements, numberOfElements, pageable, sort, first, last, size, content, number, empty);
+            return new PageWebhookCompanyInvitationAccepted(totalElements, totalPages, pageable, sort, first, last, numberOfElements, size, content, number, empty);
         }
 
         /// <summary>
@@ -386,22 +386,16 @@ namespace Cheqi.Sdk.Models.Generated
             if (pageWebhookCompanyInvitationAccepted.ContentOption.IsSet && pageWebhookCompanyInvitationAccepted.Content == null)
                 throw new ArgumentNullException(nameof(pageWebhookCompanyInvitationAccepted.Content), "Property is required for class PageWebhookCompanyInvitationAccepted.");
 
-            if (pageWebhookCompanyInvitationAccepted.TotalPagesOption.IsSet)
-                {
-                    writer.WritePropertyName("totalPages");
-                    JsonSerializer.Serialize(writer, pageWebhookCompanyInvitationAccepted.TotalPagesOption.Value!.Value, jsonSerializerOptions);
-                }
-
             if (pageWebhookCompanyInvitationAccepted.TotalElementsOption.IsSet)
                 {
                     writer.WritePropertyName("totalElements");
                     JsonSerializer.Serialize(writer, pageWebhookCompanyInvitationAccepted.TotalElementsOption.Value!.Value, jsonSerializerOptions);
                 }
 
-            if (pageWebhookCompanyInvitationAccepted.NumberOfElementsOption.IsSet)
+            if (pageWebhookCompanyInvitationAccepted.TotalPagesOption.IsSet)
                 {
-                    writer.WritePropertyName("numberOfElements");
-                    JsonSerializer.Serialize(writer, pageWebhookCompanyInvitationAccepted.NumberOfElementsOption.Value!.Value, jsonSerializerOptions);
+                    writer.WritePropertyName("totalPages");
+                    JsonSerializer.Serialize(writer, pageWebhookCompanyInvitationAccepted.TotalPagesOption.Value!.Value, jsonSerializerOptions);
                 }
 
             if (pageWebhookCompanyInvitationAccepted.PageableOption.IsSet)
@@ -419,6 +413,12 @@ namespace Cheqi.Sdk.Models.Generated
 
             if (pageWebhookCompanyInvitationAccepted.LastOption.IsSet)
                 writer.WriteBoolean("last", pageWebhookCompanyInvitationAccepted.LastOption.Value!.Value);
+
+            if (pageWebhookCompanyInvitationAccepted.NumberOfElementsOption.IsSet)
+                {
+                    writer.WritePropertyName("numberOfElements");
+                    JsonSerializer.Serialize(writer, pageWebhookCompanyInvitationAccepted.NumberOfElementsOption.Value!.Value, jsonSerializerOptions);
+                }
 
             if (pageWebhookCompanyInvitationAccepted.SizeOption.IsSet)
                 {

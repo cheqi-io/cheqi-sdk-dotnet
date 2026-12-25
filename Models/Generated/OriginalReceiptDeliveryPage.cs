@@ -25,17 +25,17 @@ using System.Text.Json.Serialization;
 namespace Cheqi.Sdk.Models.Generated
 {
     /// <summary>
-    /// SourceInboxPage
+    /// OriginalReceiptDeliveryPage
     /// </summary>
-    public partial class SourceInboxPage
+    public partial class OriginalReceiptDeliveryPage
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="SourceInboxPage" /> class.
+        /// Initializes a new instance of the <see cref="OriginalReceiptDeliveryPage" /> class.
         /// </summary>
         /// <param name="deliveries">deliveries</param>
         /// <param name="nextCursor">Pass as after to continue this scan. Restart without after when polling again.</param>
         [JsonConstructor]
-        public SourceInboxPage(Option<List<SourceInboxDelivery>?> deliveries = default, Option<Guid?> nextCursor = default)
+        public OriginalReceiptDeliveryPage(Option<List<OriginalReceiptDelivery>?> deliveries = default, Option<Guid?> nextCursor = default)
         {
             DeliveriesOption = deliveries;
             NextCursorOption = nextCursor;
@@ -49,13 +49,13 @@ namespace Cheqi.Sdk.Models.Generated
         /// </summary>
         [JsonIgnore]
         [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-        public Option<List<SourceInboxDelivery>?> DeliveriesOption { get; private set; }
+        public Option<List<OriginalReceiptDelivery>?> DeliveriesOption { get; private set; }
 
         /// <summary>
         /// Gets or Sets Deliveries
         /// </summary>
         [JsonPropertyName("deliveries")]
-        public List<SourceInboxDelivery>? Deliveries { get { return this.DeliveriesOption; } set { this.DeliveriesOption = new(value); } }
+        public List<OriginalReceiptDelivery>? Deliveries { get { return this.DeliveriesOption; } set { this.DeliveriesOption = new(value); } }
 
         /// <summary>
         /// Used to track the state of NextCursor
@@ -78,7 +78,7 @@ namespace Cheqi.Sdk.Models.Generated
         public override string ToString()
         {
             StringBuilder sb = new StringBuilder();
-            sb.Append("class SourceInboxPage {\n");
+            sb.Append("class OriginalReceiptDeliveryPage {\n");
             sb.Append("  Deliveries: ").Append(Deliveries).Append("\n");
             sb.Append("  NextCursor: ").Append(NextCursor).Append("\n");
             sb.Append("}\n");
@@ -87,19 +87,19 @@ namespace Cheqi.Sdk.Models.Generated
     }
 
     /// <summary>
-    /// A Json converter for type <see cref="SourceInboxPage" />
+    /// A Json converter for type <see cref="OriginalReceiptDeliveryPage" />
     /// </summary>
-    public class SourceInboxPageJsonConverter : JsonConverter<SourceInboxPage>
+    public class OriginalReceiptDeliveryPageJsonConverter : JsonConverter<OriginalReceiptDeliveryPage>
     {
         /// <summary>
-        /// Deserializes json to <see cref="SourceInboxPage" />
+        /// Deserializes json to <see cref="OriginalReceiptDeliveryPage" />
         /// </summary>
         /// <param name="utf8JsonReader"></param>
         /// <param name="typeToConvert"></param>
         /// <param name="jsonSerializerOptions"></param>
         /// <returns></returns>
         /// <exception cref="JsonException"></exception>
-        public override SourceInboxPage Read(ref Utf8JsonReader utf8JsonReader, Type typeToConvert, JsonSerializerOptions jsonSerializerOptions)
+        public override OriginalReceiptDeliveryPage Read(ref Utf8JsonReader utf8JsonReader, Type typeToConvert, JsonSerializerOptions jsonSerializerOptions)
         {
             int currentDepth = utf8JsonReader.CurrentDepth;
 
@@ -108,7 +108,7 @@ namespace Cheqi.Sdk.Models.Generated
 
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
 
-            Option<List<SourceInboxDelivery>?> deliveries = default;
+            Option<List<OriginalReceiptDelivery>?> deliveries = default;
             Option<Guid?> nextCursor = default;
 
             while (utf8JsonReader.Read())
@@ -127,7 +127,7 @@ namespace Cheqi.Sdk.Models.Generated
                     switch (localVarJsonPropertyName)
                     {
                         case "deliveries":
-                            deliveries = new Option<List<SourceInboxDelivery>?>(JsonSerializer.Deserialize<List<SourceInboxDelivery>>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            deliveries = new Option<List<OriginalReceiptDelivery>?>(JsonSerializer.Deserialize<List<OriginalReceiptDelivery>>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
                         case "nextCursor":
                             nextCursor = new Option<Guid?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (Guid?)null : utf8JsonReader.GetGuid());
@@ -139,48 +139,48 @@ namespace Cheqi.Sdk.Models.Generated
             }
 
             if (deliveries.IsSet && deliveries.Value == null)
-                throw new ArgumentNullException(nameof(deliveries), "Property is not nullable for class SourceInboxPage.");
+                throw new ArgumentNullException(nameof(deliveries), "Property is not nullable for class OriginalReceiptDeliveryPage.");
 
             if (nextCursor.IsSet && nextCursor.Value == null)
-                throw new ArgumentNullException(nameof(nextCursor), "Property is not nullable for class SourceInboxPage.");
+                throw new ArgumentNullException(nameof(nextCursor), "Property is not nullable for class OriginalReceiptDeliveryPage.");
 
-            return new SourceInboxPage(deliveries, nextCursor);
+            return new OriginalReceiptDeliveryPage(deliveries, nextCursor);
         }
 
         /// <summary>
-        /// Serializes a <see cref="SourceInboxPage" />
+        /// Serializes a <see cref="OriginalReceiptDeliveryPage" />
         /// </summary>
         /// <param name="writer"></param>
-        /// <param name="sourceInboxPage"></param>
+        /// <param name="originalReceiptDeliveryPage"></param>
         /// <param name="jsonSerializerOptions"></param>
         /// <exception cref="NotImplementedException"></exception>
-        public override void Write(Utf8JsonWriter writer, SourceInboxPage sourceInboxPage, JsonSerializerOptions jsonSerializerOptions)
+        public override void Write(Utf8JsonWriter writer, OriginalReceiptDeliveryPage originalReceiptDeliveryPage, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
 
-            WriteProperties(writer, sourceInboxPage, jsonSerializerOptions);
+            WriteProperties(writer, originalReceiptDeliveryPage, jsonSerializerOptions);
             writer.WriteEndObject();
         }
 
         /// <summary>
-        /// Serializes the properties of <see cref="SourceInboxPage" />
+        /// Serializes the properties of <see cref="OriginalReceiptDeliveryPage" />
         /// </summary>
         /// <param name="writer"></param>
-        /// <param name="sourceInboxPage"></param>
+        /// <param name="originalReceiptDeliveryPage"></param>
         /// <param name="jsonSerializerOptions"></param>
         /// <exception cref="NotImplementedException"></exception>
-        public void WriteProperties(Utf8JsonWriter writer, SourceInboxPage sourceInboxPage, JsonSerializerOptions jsonSerializerOptions)
+        public void WriteProperties(Utf8JsonWriter writer, OriginalReceiptDeliveryPage originalReceiptDeliveryPage, JsonSerializerOptions jsonSerializerOptions)
         {
-            if (sourceInboxPage.DeliveriesOption.IsSet && sourceInboxPage.Deliveries == null)
-                throw new ArgumentNullException(nameof(sourceInboxPage.Deliveries), "Property is required for class SourceInboxPage.");
+            if (originalReceiptDeliveryPage.DeliveriesOption.IsSet && originalReceiptDeliveryPage.Deliveries == null)
+                throw new ArgumentNullException(nameof(originalReceiptDeliveryPage.Deliveries), "Property is required for class OriginalReceiptDeliveryPage.");
 
-            if (sourceInboxPage.DeliveriesOption.IsSet)
+            if (originalReceiptDeliveryPage.DeliveriesOption.IsSet)
             {
                 writer.WritePropertyName("deliveries");
-                JsonSerializer.Serialize(writer, sourceInboxPage.Deliveries, jsonSerializerOptions);
+                JsonSerializer.Serialize(writer, originalReceiptDeliveryPage.Deliveries, jsonSerializerOptions);
             }
-            if (sourceInboxPage.NextCursorOption.IsSet)
-                writer.WriteString("nextCursor", sourceInboxPage.NextCursorOption.Value!.Value);
+            if (originalReceiptDeliveryPage.NextCursorOption.IsSet)
+                writer.WriteString("nextCursor", originalReceiptDeliveryPage.NextCursorOption.Value!.Value);
         }
     }
 }
