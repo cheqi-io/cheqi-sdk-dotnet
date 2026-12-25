@@ -39,8 +39,9 @@ namespace Cheqi.Sdk.Models.Generated
         /// <param name="receiptUuid">Shared UUID embedded in every generated representation of this receipt.</param>
         /// <param name="expenseSubmission">expenseSubmission</param>
         /// <param name="documentProfiles">Versioned profiles of documents inside this encrypted envelope. Recipients validate their decrypted documents against these profiles.</param>
+        /// <param name="paymentUrl">Optional issuer-supplied HTTPS checkout URL for this invoice.</param>
         [JsonConstructor]
-        public ReceiptEnvelope(string cheqiReceiptId, Dictionary<string, ReceiptEnvelopeDocument> documents, int envelopeVersion, string receiptGeneratorVersion, Guid receiptUuid, Option<ExpenseSubmissionEnvelope?> expenseSubmission = default, Option<List<ReceiptDocumentProfile>?> documentProfiles = default)
+        public ReceiptEnvelope(string cheqiReceiptId, Dictionary<string, ReceiptEnvelopeDocument> documents, int envelopeVersion, string receiptGeneratorVersion, Guid receiptUuid, Option<ExpenseSubmissionEnvelope?> expenseSubmission = default, Option<List<ReceiptDocumentProfile>?> documentProfiles = default, Option<string?> paymentUrl = default)
         {
             CheqiReceiptId = cheqiReceiptId;
             Documents = documents;
@@ -49,6 +50,7 @@ namespace Cheqi.Sdk.Models.Generated
             ReceiptUuid = receiptUuid;
             ExpenseSubmissionOption = expenseSubmission;
             DocumentProfilesOption = documentProfiles;
+            PaymentUrlOption = paymentUrl;
             OnCreated();
         }
 
@@ -121,6 +123,20 @@ namespace Cheqi.Sdk.Models.Generated
         public List<ReceiptDocumentProfile>? DocumentProfiles { get { return this.DocumentProfilesOption; } set { this.DocumentProfilesOption = new(value); } }
 
         /// <summary>
+        /// Used to track the state of PaymentUrl
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<string?> PaymentUrlOption { get; private set; }
+
+        /// <summary>
+        /// Optional issuer-supplied HTTPS checkout URL for this invoice.
+        /// </summary>
+        /// <value>Optional issuer-supplied HTTPS checkout URL for this invoice.</value>
+        [JsonPropertyName("paymentUrl")]
+        public string? PaymentUrl { get { return this.PaymentUrlOption; } set { this.PaymentUrlOption = new(value); } }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -135,6 +151,7 @@ namespace Cheqi.Sdk.Models.Generated
             sb.Append("  ReceiptUuid: ").Append(ReceiptUuid).Append("\n");
             sb.Append("  ExpenseSubmission: ").Append(ExpenseSubmission).Append("\n");
             sb.Append("  DocumentProfiles: ").Append(DocumentProfiles).Append("\n");
+            sb.Append("  PaymentUrl: ").Append(PaymentUrl).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -169,6 +186,7 @@ namespace Cheqi.Sdk.Models.Generated
             Option<Guid?> receiptUuid = default;
             Option<ExpenseSubmissionEnvelope?> expenseSubmission = default;
             Option<List<ReceiptDocumentProfile>?> documentProfiles = default;
+            Option<string?> paymentUrl = default;
 
             while (utf8JsonReader.Read())
             {
@@ -205,6 +223,9 @@ namespace Cheqi.Sdk.Models.Generated
                             break;
                         case "documentProfiles":
                             documentProfiles = new Option<List<ReceiptDocumentProfile>?>(JsonSerializer.Deserialize<List<ReceiptDocumentProfile>>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            break;
+                        case "paymentUrl":
+                            paymentUrl = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
                         default:
                             break;
@@ -245,7 +266,10 @@ namespace Cheqi.Sdk.Models.Generated
             if (documentProfiles.IsSet && documentProfiles.Value == null)
                 throw new ArgumentNullException(nameof(documentProfiles), "Property is not nullable for class ReceiptEnvelope.");
 
-            return new ReceiptEnvelope(cheqiReceiptId.Value!, documents.Value!, envelopeVersion.Value!.Value!, receiptGeneratorVersion.Value!, receiptUuid.Value!.Value!, expenseSubmission, documentProfiles);
+            if (paymentUrl.IsSet && paymentUrl.Value == null)
+                throw new ArgumentNullException(nameof(paymentUrl), "Property is not nullable for class ReceiptEnvelope.");
+
+            return new ReceiptEnvelope(cheqiReceiptId.Value!, documents.Value!, envelopeVersion.Value!.Value!, receiptGeneratorVersion.Value!, receiptUuid.Value!.Value!, expenseSubmission, documentProfiles, paymentUrl);
         }
 
         /// <summary>
@@ -284,6 +308,9 @@ namespace Cheqi.Sdk.Models.Generated
             if (receiptEnvelope.DocumentProfilesOption.IsSet && receiptEnvelope.DocumentProfiles == null)
                 throw new ArgumentNullException(nameof(receiptEnvelope.DocumentProfiles), "Property is required for class ReceiptEnvelope.");
 
+            if (receiptEnvelope.PaymentUrlOption.IsSet && receiptEnvelope.PaymentUrl == null)
+                throw new ArgumentNullException(nameof(receiptEnvelope.PaymentUrl), "Property is required for class ReceiptEnvelope.");
+
             writer.WriteString("cheqiReceiptId", receiptEnvelope.CheqiReceiptId);
 
             writer.WritePropertyName("documents");
@@ -310,6 +337,8 @@ namespace Cheqi.Sdk.Models.Generated
                 writer.WritePropertyName("documentProfiles");
                 JsonSerializer.Serialize(writer, receiptEnvelope.DocumentProfiles, jsonSerializerOptions);
             }
+            if (receiptEnvelope.PaymentUrlOption.IsSet)
+                writer.WriteString("paymentUrl", receiptEnvelope.PaymentUrl);
         }
     }
 }

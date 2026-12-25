@@ -28,6 +28,25 @@ public sealed class CheqiApiClientTests
     }
 
     [Fact]
+    public async Task InvoicesUseTheBuyersGrantAndPaymentRoutes()
+    {
+        using var harness = new SdkHarness();
+        var grantId = Guid.NewGuid();
+        harness.Enqueue(200, "{\"routeFound\":true}");
+        harness.Enqueue(204, "");
+        harness.Enqueue(204, "");
+        await harness.Sdk.MatchingService.MatchCustomerAsync(new IdentificationDetails { InvoiceGrantId = grantId });
+        await harness.Sdk.InvoiceService.ConfirmPaymentAsync("CHQ-1", new DateOnly(2027, 1, 28));
+        await harness.Sdk.InvoiceService.WithdrawPaymentAsync("CHQ-1");
+        Assert.Equal(new[] { "POST /recipient/resolve", "PUT /invoices/CHQ-1/payment", "DELETE /invoices/CHQ-1/payment" },
+            harness.Requests.Select(x => $"{x.Method} {x.Path}"));
+        Assert.Equal($"{{\"invoiceGrantId\":\"{grantId:D}\"}}", harness.Requests[0].Body);
+        Assert.Equal("{\"paidAt\":\"2027-01-28\"}", harness.Requests[1].Body);
+        await Assert.ThrowsAsync<ArgumentException>(() => harness.Sdk.InvoiceService.ConfirmPaymentAsync(" ", new DateOnly(2027, 1, 28)));
+        Assert.Equal(3, harness.Requests.Count);
+    }
+
+    [Fact]
     public async Task ReceiptDestinationAndWebhookMethodsUseProductionRoutes()
     {
         using var harness = new SdkHarness();

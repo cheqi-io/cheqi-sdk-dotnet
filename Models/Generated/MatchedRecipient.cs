@@ -32,19 +32,17 @@ namespace Cheqi.Sdk.Models.Generated
         /// <summary>
         /// Initializes a new instance of the <see cref="MatchedRecipient" /> class.
         /// </summary>
-        /// <param name="optional">True when the issuer may omit this encrypted copy. Every matched device still requires a copy.</param>
+        /// <param name="optional">True when the issuer may omit this encrypted copy. Supply one copy for every other recipient.</param>
         /// <param name="id">Temporary opaque recipient identifier for this match session.</param>
         /// <param name="publicKey">Public key for encrypting receipts for this recipient.</param>
         /// <param name="keyAlgorithm">Algorithm used for the public key (e.g., \&quot;RSA\&quot;, \&quot;RSA_2048\&quot;).</param>
-        /// <param name="acceptedFormats">Receipt formats this recipient accepts (e.g., CHEQI, UBL_PURCHASE_RECEIPT).</param>
         [JsonConstructor]
-        public MatchedRecipient(Option<bool?> optional = default, Option<string?> id = default, Option<string?> publicKey = default, Option<string?> keyAlgorithm = default, Option<List<ReceiptFormat>?> acceptedFormats = default)
+        public MatchedRecipient(Option<bool?> optional = default, Option<string?> id = default, Option<string?> publicKey = default, Option<string?> keyAlgorithm = default)
         {
             OptionalOption = optional;
             IdOption = id;
             PublicKeyOption = publicKey;
             KeyAlgorithmOption = keyAlgorithm;
-            AcceptedFormatsOption = acceptedFormats;
             OnCreated();
         }
 
@@ -58,9 +56,9 @@ namespace Cheqi.Sdk.Models.Generated
         public Option<bool?> OptionalOption { get; private set; }
 
         /// <summary>
-        /// True when the issuer may omit this encrypted copy. Every matched device still requires a copy.
+        /// True when the issuer may omit this encrypted copy. Supply one copy for every other recipient.
         /// </summary>
-        /// <value>True when the issuer may omit this encrypted copy. Every matched device still requires a copy.</value>
+        /// <value>True when the issuer may omit this encrypted copy. Supply one copy for every other recipient.</value>
         [JsonPropertyName("optional")]
         public bool? Optional { get { return this.OptionalOption; } set { this.OptionalOption = new(value); } }
 
@@ -107,20 +105,6 @@ namespace Cheqi.Sdk.Models.Generated
         public string? KeyAlgorithm { get { return this.KeyAlgorithmOption; } set { this.KeyAlgorithmOption = new(value); } }
 
         /// <summary>
-        /// Used to track the state of AcceptedFormats
-        /// </summary>
-        [JsonIgnore]
-        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-        public Option<List<ReceiptFormat>?> AcceptedFormatsOption { get; private set; }
-
-        /// <summary>
-        /// Receipt formats this recipient accepts (e.g., CHEQI, UBL_PURCHASE_RECEIPT).
-        /// </summary>
-        /// <value>Receipt formats this recipient accepts (e.g., CHEQI, UBL_PURCHASE_RECEIPT).</value>
-        [JsonPropertyName("acceptedFormats")]
-        public List<ReceiptFormat>? AcceptedFormats { get { return this.AcceptedFormatsOption; } set { this.AcceptedFormatsOption = new(value); } }
-
-        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -132,7 +116,6 @@ namespace Cheqi.Sdk.Models.Generated
             sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  PublicKey: ").Append(PublicKey).Append("\n");
             sb.Append("  KeyAlgorithm: ").Append(KeyAlgorithm).Append("\n");
-            sb.Append("  AcceptedFormats: ").Append(AcceptedFormats).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -164,7 +147,6 @@ namespace Cheqi.Sdk.Models.Generated
             Option<string?> id = default;
             Option<string?> publicKey = default;
             Option<string?> keyAlgorithm = default;
-            Option<List<ReceiptFormat>?> acceptedFormats = default;
 
             while (utf8JsonReader.Read())
             {
@@ -193,9 +175,6 @@ namespace Cheqi.Sdk.Models.Generated
                         case "keyAlgorithm":
                             keyAlgorithm = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
-                        case "acceptedFormats":
-                            acceptedFormats = new Option<List<ReceiptFormat>?>(JsonSerializer.Deserialize<List<ReceiptFormat>>(ref utf8JsonReader, jsonSerializerOptions)!);
-                            break;
                         default:
                             break;
                     }
@@ -214,10 +193,7 @@ namespace Cheqi.Sdk.Models.Generated
             if (keyAlgorithm.IsSet && keyAlgorithm.Value == null)
                 throw new ArgumentNullException(nameof(keyAlgorithm), "Property is not nullable for class MatchedRecipient.");
 
-            if (acceptedFormats.IsSet && acceptedFormats.Value == null)
-                throw new ArgumentNullException(nameof(acceptedFormats), "Property is not nullable for class MatchedRecipient.");
-
-            return new MatchedRecipient(optional, id, publicKey, keyAlgorithm, acceptedFormats);
+            return new MatchedRecipient(optional, id, publicKey, keyAlgorithm);
         }
 
         /// <summary>
@@ -253,9 +229,6 @@ namespace Cheqi.Sdk.Models.Generated
             if (matchedRecipient.KeyAlgorithmOption.IsSet && matchedRecipient.KeyAlgorithm == null)
                 throw new ArgumentNullException(nameof(matchedRecipient.KeyAlgorithm), "Property is required for class MatchedRecipient.");
 
-            if (matchedRecipient.AcceptedFormatsOption.IsSet && matchedRecipient.AcceptedFormats == null)
-                throw new ArgumentNullException(nameof(matchedRecipient.AcceptedFormats), "Property is required for class MatchedRecipient.");
-
             if (matchedRecipient.OptionalOption.IsSet)
                 writer.WriteBoolean("optional", matchedRecipient.OptionalOption.Value!.Value);
 
@@ -267,12 +240,6 @@ namespace Cheqi.Sdk.Models.Generated
 
             if (matchedRecipient.KeyAlgorithmOption.IsSet)
                 writer.WriteString("keyAlgorithm", matchedRecipient.KeyAlgorithm);
-
-            if (matchedRecipient.AcceptedFormatsOption.IsSet)
-            {
-                writer.WritePropertyName("acceptedFormats");
-                JsonSerializer.Serialize(writer, matchedRecipient.AcceptedFormats, jsonSerializerOptions);
-            }
         }
     }
 }

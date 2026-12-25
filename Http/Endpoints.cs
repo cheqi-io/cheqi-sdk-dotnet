@@ -15,6 +15,7 @@ public static class Endpoints
     public static string ReceiptDestinationAcknowledge(Guid id) => ReceiptDestinationQueue(id) + "/acknowledge";
     public static string WebhookSubscription(Guid id) => $"/webhook/subscription/{id:D}";
     public static string MatchStatus(string matchId) => $"/recipient/matches/{Uri.EscapeDataString(matchId)}";
+    public static string InvoicePayment(string cheqiReceiptId) => $"/invoices/{Uri.EscapeDataString(cheqiReceiptId)}/payment";
     public static string CompanyStores(Guid companyId) => $"/company/{companyId:D}/stores";
     public static string CompanyInviteEmployees(Guid companyId) => $"/company/{companyId:D}/invite/employees";
     public static string CompanyStore(Guid companyId, Guid storeId) => $"/company/{companyId:D}/stores/{storeId:D}";

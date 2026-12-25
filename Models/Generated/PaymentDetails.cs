@@ -32,11 +32,11 @@ namespace Cheqi.Sdk.Models.Generated
         /// <summary>
         /// Initializes a new instance of the <see cref="PaymentDetails" /> class.
         /// </summary>
-        /// <param name="paymentMeansCode">Issuer-supplied payment means code, such as 10 for cash, 48 for card, or 49 for direct debit.</param>
+        /// <param name="paymentMeansCode">Issuer-supplied payment means code, such as 10 for cash, 30 for bank transfer, 48 for card, 49 for direct debit or 58 for SEPA transfer.</param>
         /// <param name="description">Issuer-supplied display description for the payment method.</param>
         /// <param name="cardProvider">Card scheme or provider when applicable.</param>
         /// <param name="cardLastFour">Last four card digits when the issuer is permitted to include them.</param>
-        /// <param name="accountIdentifier">Payment-account identifier when applicable.</param>
+        /// <param name="accountIdentifier">Payment-account identifier when applicable. For an unpaid invoice with code 30 or 58, supply the IBAN you want to be paid on. You can add paymentUrl as well.</param>
         /// <param name="accountIdentifierType">Type of the payment-account identifier when applicable.</param>
         /// <param name="merchantId">Merchant identifier assigned by the card acquirer or payment processor.</param>
         /// <param name="paymentTerminalId">Terminal identifier assigned by the card acquirer or payment processor.</param>
@@ -46,8 +46,9 @@ namespace Cheqi.Sdk.Models.Generated
         /// <param name="dueDate">Date by which a remaining amountDue must be paid (YYYY-MM-DD). When amountDue is positive, supply dueDate or paymentTerms.</param>
         /// <param name="paymentTerms">Free-text payment terms for a remaining amountDue.</param>
         /// <param name="paymentMethods">Split payment only: every payment method used, each with the amount paid with it. Their amounts must add up to paidAmount. When present, leave the single-method fields (paymentMeansCode, card and account fields) empty; a receipt paid with one method uses those fields instead of this list.</param>
+        /// <param name="paymentUrl">Optional issuer-supplied HTTPS checkout URL for this invoice, in addition to the account to be paid on.</param>
         [JsonConstructor]
-        public PaymentDetails(Option<string?> paymentMeansCode = default, Option<string?> description = default, Option<string?> cardProvider = default, Option<string?> cardLastFour = default, Option<string?> accountIdentifier = default, Option<string?> accountIdentifierType = default, Option<string?> merchantId = default, Option<string?> paymentTerminalId = default, Option<decimal?> paidAmount = default, Option<decimal?> amountDue = default, Option<decimal?> roundingAmount = default, Option<DateOnly?> dueDate = default, Option<string?> paymentTerms = default, Option<List<PaymentMethod>?> paymentMethods = default)
+        public PaymentDetails(Option<string?> paymentMeansCode = default, Option<string?> description = default, Option<string?> cardProvider = default, Option<string?> cardLastFour = default, Option<string?> accountIdentifier = default, Option<string?> accountIdentifierType = default, Option<string?> merchantId = default, Option<string?> paymentTerminalId = default, Option<decimal?> paidAmount = default, Option<decimal?> amountDue = default, Option<decimal?> roundingAmount = default, Option<DateOnly?> dueDate = default, Option<string?> paymentTerms = default, Option<List<PaymentMethod>?> paymentMethods = default, Option<string?> paymentUrl = default)
         {
             PaymentMeansCodeOption = paymentMeansCode;
             DescriptionOption = description;
@@ -63,6 +64,7 @@ namespace Cheqi.Sdk.Models.Generated
             DueDateOption = dueDate;
             PaymentTermsOption = paymentTerms;
             PaymentMethodsOption = paymentMethods;
+            PaymentUrlOption = paymentUrl;
             OnCreated();
         }
 
@@ -76,9 +78,9 @@ namespace Cheqi.Sdk.Models.Generated
         public Option<string?> PaymentMeansCodeOption { get; private set; }
 
         /// <summary>
-        /// Issuer-supplied payment means code, such as 10 for cash, 48 for card, or 49 for direct debit.
+        /// Issuer-supplied payment means code, such as 10 for cash, 30 for bank transfer, 48 for card, 49 for direct debit or 58 for SEPA transfer.
         /// </summary>
-        /// <value>Issuer-supplied payment means code, such as 10 for cash, 48 for card, or 49 for direct debit.</value>
+        /// <value>Issuer-supplied payment means code, such as 10 for cash, 30 for bank transfer, 48 for card, 49 for direct debit or 58 for SEPA transfer.</value>
         /* <example>48</example> */
         [JsonPropertyName("paymentMeansCode")]
         public string? PaymentMeansCode { get { return this.PaymentMeansCodeOption; } set { this.PaymentMeansCodeOption = new(value); } }
@@ -135,9 +137,9 @@ namespace Cheqi.Sdk.Models.Generated
         public Option<string?> AccountIdentifierOption { get; private set; }
 
         /// <summary>
-        /// Payment-account identifier when applicable.
+        /// Payment-account identifier when applicable. For an unpaid invoice with code 30 or 58, supply the IBAN you want to be paid on. You can add paymentUrl as well.
         /// </summary>
-        /// <value>Payment-account identifier when applicable.</value>
+        /// <value>Payment-account identifier when applicable. For an unpaid invoice with code 30 or 58, supply the IBAN you want to be paid on. You can add paymentUrl as well.</value>
         [JsonPropertyName("accountIdentifier")]
         public string? AccountIdentifier { get { return this.AccountIdentifierOption; } set { this.AccountIdentifierOption = new(value); } }
 
@@ -276,6 +278,20 @@ namespace Cheqi.Sdk.Models.Generated
         public List<PaymentMethod>? PaymentMethods { get { return this.PaymentMethodsOption; } set { this.PaymentMethodsOption = new(value); } }
 
         /// <summary>
+        /// Used to track the state of PaymentUrl
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<string?> PaymentUrlOption { get; private set; }
+
+        /// <summary>
+        /// Optional issuer-supplied HTTPS checkout URL for this invoice, in addition to the account to be paid on.
+        /// </summary>
+        /// <value>Optional issuer-supplied HTTPS checkout URL for this invoice, in addition to the account to be paid on.</value>
+        [JsonPropertyName("paymentUrl")]
+        public string? PaymentUrl { get { return this.PaymentUrlOption; } set { this.PaymentUrlOption = new(value); } }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -297,6 +313,7 @@ namespace Cheqi.Sdk.Models.Generated
             sb.Append("  DueDate: ").Append(DueDate).Append("\n");
             sb.Append("  PaymentTerms: ").Append(PaymentTerms).Append("\n");
             sb.Append("  PaymentMethods: ").Append(PaymentMethods).Append("\n");
+            sb.Append("  PaymentUrl: ").Append(PaymentUrl).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -343,6 +360,7 @@ namespace Cheqi.Sdk.Models.Generated
             Option<DateOnly?> dueDate = default;
             Option<string?> paymentTerms = default;
             Option<List<PaymentMethod>?> paymentMethods = default;
+            Option<string?> paymentUrl = default;
 
             while (utf8JsonReader.Read())
             {
@@ -401,6 +419,9 @@ namespace Cheqi.Sdk.Models.Generated
                         case "paymentMethods":
                             paymentMethods = new Option<List<PaymentMethod>?>(JsonSerializer.Deserialize<List<PaymentMethod>>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
+                        case "paymentUrl":
+                            paymentUrl = new Option<string?>(utf8JsonReader.GetString()!);
+                            break;
                         default:
                             break;
                     }
@@ -449,7 +470,10 @@ namespace Cheqi.Sdk.Models.Generated
             if (paymentMethods.IsSet && paymentMethods.Value == null)
                 throw new ArgumentNullException(nameof(paymentMethods), "Property is not nullable for class PaymentDetails.");
 
-            return new PaymentDetails(paymentMeansCode, description, cardProvider, cardLastFour, accountIdentifier, accountIdentifierType, merchantId, paymentTerminalId, paidAmount, amountDue, roundingAmount, dueDate, paymentTerms, paymentMethods);
+            if (paymentUrl.IsSet && paymentUrl.Value == null)
+                throw new ArgumentNullException(nameof(paymentUrl), "Property is not nullable for class PaymentDetails.");
+
+            return new PaymentDetails(paymentMeansCode, description, cardProvider, cardLastFour, accountIdentifier, accountIdentifierType, merchantId, paymentTerminalId, paidAmount, amountDue, roundingAmount, dueDate, paymentTerms, paymentMethods, paymentUrl);
         }
 
         /// <summary>
@@ -505,6 +529,9 @@ namespace Cheqi.Sdk.Models.Generated
 
             if (paymentDetails.PaymentMethodsOption.IsSet && paymentDetails.PaymentMethods == null)
                 throw new ArgumentNullException(nameof(paymentDetails.PaymentMethods), "Property is required for class PaymentDetails.");
+
+            if (paymentDetails.PaymentUrlOption.IsSet && paymentDetails.PaymentUrl == null)
+                throw new ArgumentNullException(nameof(paymentDetails.PaymentUrl), "Property is required for class PaymentDetails.");
 
             if (paymentDetails.PaymentMeansCodeOption.IsSet)
                 writer.WriteString("paymentMeansCode", paymentDetails.PaymentMeansCode);
@@ -562,6 +589,8 @@ namespace Cheqi.Sdk.Models.Generated
                 writer.WritePropertyName("paymentMethods");
                 JsonSerializer.Serialize(writer, paymentDetails.PaymentMethods, jsonSerializerOptions);
             }
+            if (paymentDetails.PaymentUrlOption.IsSet)
+                writer.WriteString("paymentUrl", paymentDetails.PaymentUrl);
         }
     }
 }

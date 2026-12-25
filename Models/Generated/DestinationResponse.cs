@@ -39,8 +39,9 @@ namespace Cheqi.Sdk.Models.Generated
         /// <param name="active">active</param>
         /// <param name="acceptsEmployeeSubmissions">acceptsEmployeeSubmissions</param>
         /// <param name="formatPreferences">formatPreferences</param>
+        /// <param name="acceptsSourceDeliveries">acceptsSourceDeliveries</param>
         [JsonConstructor]
-        public DestinationResponse(Option<Guid?> id = default, Option<string?> name = default, Option<string?> publicKey = default, Option<string?> keyAlgorithm = default, Option<bool?> active = default, Option<bool?> acceptsEmployeeSubmissions = default, Option<List<ReceiptFormat>?> formatPreferences = default)
+        public DestinationResponse(Option<Guid?> id = default, Option<string?> name = default, Option<string?> publicKey = default, Option<string?> keyAlgorithm = default, Option<bool?> active = default, Option<bool?> acceptsEmployeeSubmissions = default, Option<List<ReceiptFormat>?> formatPreferences = default, Option<bool?> acceptsSourceDeliveries = default)
         {
             IdOption = id;
             NameOption = name;
@@ -49,6 +50,7 @@ namespace Cheqi.Sdk.Models.Generated
             ActiveOption = active;
             AcceptsEmployeeSubmissionsOption = acceptsEmployeeSubmissions;
             FormatPreferencesOption = formatPreferences;
+            AcceptsSourceDeliveriesOption = acceptsSourceDeliveries;
             OnCreated();
         }
 
@@ -146,6 +148,19 @@ namespace Cheqi.Sdk.Models.Generated
         public List<ReceiptFormat>? FormatPreferences { get { return this.FormatPreferencesOption; } set { this.FormatPreferencesOption = new(value); } }
 
         /// <summary>
+        /// Used to track the state of AcceptsSourceDeliveries
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<bool?> AcceptsSourceDeliveriesOption { get; private set; }
+
+        /// <summary>
+        /// Gets or Sets AcceptsSourceDeliveries
+        /// </summary>
+        [JsonPropertyName("acceptsSourceDeliveries")]
+        public bool? AcceptsSourceDeliveries { get { return this.AcceptsSourceDeliveriesOption; } set { this.AcceptsSourceDeliveriesOption = new(value); } }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -160,6 +175,7 @@ namespace Cheqi.Sdk.Models.Generated
             sb.Append("  Active: ").Append(Active).Append("\n");
             sb.Append("  AcceptsEmployeeSubmissions: ").Append(AcceptsEmployeeSubmissions).Append("\n");
             sb.Append("  FormatPreferences: ").Append(FormatPreferences).Append("\n");
+            sb.Append("  AcceptsSourceDeliveries: ").Append(AcceptsSourceDeliveries).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -194,6 +210,7 @@ namespace Cheqi.Sdk.Models.Generated
             Option<bool?> active = default;
             Option<bool?> acceptsEmployeeSubmissions = default;
             Option<List<ReceiptFormat>?> formatPreferences = default;
+            Option<bool?> acceptsSourceDeliveries = default;
 
             while (utf8JsonReader.Read())
             {
@@ -231,6 +248,9 @@ namespace Cheqi.Sdk.Models.Generated
                         case "formatPreferences":
                             formatPreferences = new Option<List<ReceiptFormat>?>(JsonSerializer.Deserialize<List<ReceiptFormat>>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
+                        case "acceptsSourceDeliveries":
+                            acceptsSourceDeliveries = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
+                            break;
                         default:
                             break;
                     }
@@ -258,7 +278,10 @@ namespace Cheqi.Sdk.Models.Generated
             if (formatPreferences.IsSet && formatPreferences.Value == null)
                 throw new ArgumentNullException(nameof(formatPreferences), "Property is not nullable for class DestinationResponse.");
 
-            return new DestinationResponse(id, name, publicKey, keyAlgorithm, active, acceptsEmployeeSubmissions, formatPreferences);
+            if (acceptsSourceDeliveries.IsSet && acceptsSourceDeliveries.Value == null)
+                throw new ArgumentNullException(nameof(acceptsSourceDeliveries), "Property is not nullable for class DestinationResponse.");
+
+            return new DestinationResponse(id, name, publicKey, keyAlgorithm, active, acceptsEmployeeSubmissions, formatPreferences, acceptsSourceDeliveries);
         }
 
         /// <summary>
@@ -320,6 +343,8 @@ namespace Cheqi.Sdk.Models.Generated
                 writer.WritePropertyName("formatPreferences");
                 JsonSerializer.Serialize(writer, destinationResponse.FormatPreferences, jsonSerializerOptions);
             }
+            if (destinationResponse.AcceptsSourceDeliveriesOption.IsSet)
+                writer.WriteBoolean("acceptsSourceDeliveries", destinationResponse.AcceptsSourceDeliveriesOption.Value!.Value);
         }
     }
 }

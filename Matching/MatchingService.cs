@@ -19,6 +19,7 @@ public sealed class MatchingService
     {
         ArgumentNullException.ThrowIfNull(identificationDetails);
         if (identificationDetails.PaymentType == null
+            && identificationDetails.InvoiceGrantId == null
             && string.IsNullOrWhiteSpace(identificationDetails.PairingCode)
             && string.IsNullOrWhiteSpace(identificationDetails.CheqiReceiptId)
             && string.IsNullOrWhiteSpace(identificationDetails.RecipientEmail)

@@ -25,16 +25,16 @@ using System.Text.Json.Serialization;
 namespace Cheqi.Sdk.Models.Generated
 {
     /// <summary>
-    /// One encrypted definitive receipt payload addressed to an owner device.
+    /// One encrypted definitive payload addressed to a matched recipient.
     /// </summary>
     public partial class EncryptedReceiptPayload
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="EncryptedReceiptPayload" /> class.
         /// </summary>
-        /// <param name="deviceRecipientId">Temporary device recipient ID returned by the recipient-resolution endpoint.</param>
-        /// <param name="encryptedContent">Base64-encoded AES-256-GCM ciphertext for this device. After decryption, the plaintext JSON must conform to the ReceiptPayload schema shown under Receipt Management. Cheqi never receives or decrypts that plaintext.</param>
-        /// <param name="encryptedAesKey">Base64-encoded AES content key encrypted with this device&#39;s public key.</param>
+        /// <param name="deviceRecipientId">Temporary recipient ID returned by the recipient-resolution endpoint.</param>
+        /// <param name="encryptedContent">Base64-encoded AES-256-GCM ciphertext for this recipient. After decryption, the plaintext JSON must conform to the ReceiptPayload schema shown under Receipt Management. Cheqi never receives or decrypts that plaintext.</param>
+        /// <param name="encryptedAesKey">Base64-encoded AES content key encrypted with this recipient&#39;s public key.</param>
         [JsonConstructor]
         public EncryptedReceiptPayload(string deviceRecipientId, string encryptedContent, string encryptedAesKey)
         {
@@ -47,23 +47,23 @@ namespace Cheqi.Sdk.Models.Generated
         partial void OnCreated();
 
         /// <summary>
-        /// Temporary device recipient ID returned by the recipient-resolution endpoint.
+        /// Temporary recipient ID returned by the recipient-resolution endpoint.
         /// </summary>
-        /// <value>Temporary device recipient ID returned by the recipient-resolution endpoint.</value>
+        /// <value>Temporary recipient ID returned by the recipient-resolution endpoint.</value>
         [JsonPropertyName("deviceRecipientId")]
         public string DeviceRecipientId { get; set; }
 
         /// <summary>
-        /// Base64-encoded AES-256-GCM ciphertext for this device. After decryption, the plaintext JSON must conform to the ReceiptPayload schema shown under Receipt Management. Cheqi never receives or decrypts that plaintext.
+        /// Base64-encoded AES-256-GCM ciphertext for this recipient. After decryption, the plaintext JSON must conform to the ReceiptPayload schema shown under Receipt Management. Cheqi never receives or decrypts that plaintext.
         /// </summary>
-        /// <value>Base64-encoded AES-256-GCM ciphertext for this device. After decryption, the plaintext JSON must conform to the ReceiptPayload schema shown under Receipt Management. Cheqi never receives or decrypts that plaintext.</value>
+        /// <value>Base64-encoded AES-256-GCM ciphertext for this recipient. After decryption, the plaintext JSON must conform to the ReceiptPayload schema shown under Receipt Management. Cheqi never receives or decrypts that plaintext.</value>
         [JsonPropertyName("encryptedContent")]
         public string EncryptedContent { get; set; }
 
         /// <summary>
-        /// Base64-encoded AES content key encrypted with this device&#39;s public key.
+        /// Base64-encoded AES content key encrypted with this recipient&#39;s public key.
         /// </summary>
-        /// <value>Base64-encoded AES content key encrypted with this device&#39;s public key.</value>
+        /// <value>Base64-encoded AES content key encrypted with this recipient&#39;s public key.</value>
         [JsonPropertyName("encryptedAesKey")]
         public string EncryptedAesKey { get; set; }
 

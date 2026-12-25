@@ -45,6 +45,7 @@ public static class CheqiJson
         options.Converters.Add(new CompanyIdentifierTypeJsonConverter());
         options.Converters.Add(new CompanyIdentifierTypeNullableJsonConverter());
         options.Converters.Add(new CompanyResponseJsonConverter());
+        options.Converters.Add(new ConfirmInvoicePaymentRequestJsonConverter());
         options.Converters.Add(new ContactDetailDtoJsonConverter());
         options.Converters.Add(new CreateChildCompanyRequestJsonConverter());
         options.Converters.Add(new CreateStoreRequestJsonConverter());
@@ -60,6 +61,7 @@ public static class CheqiJson
         options.Converters.Add(new EncryptedCreditNoteEnvelopeJsonConverter());
         options.Converters.Add(new EncryptedCreditNoteInitiationRequestJsonConverter());
         options.Converters.Add(new EncryptedCreditNoteInitiationRequestResponseJsonConverter());
+        options.Converters.Add(new EncryptedDeliveryDataJsonConverter());
         options.Converters.Add(new EncryptedReceiptDeliveryResponseJsonConverter());
         options.Converters.Add(new EncryptedReceiptEnvelopeJsonConverter());
         options.Converters.Add(new EncryptedReceiptPayloadJsonConverter());
@@ -84,6 +86,8 @@ public static class CheqiJson
         options.Converters.Add(new OAuthGrantCompanyResponseJsonConverter());
         options.Converters.Add(new OAuthGrantDetailsResponseJsonConverter());
         options.Converters.Add(new OAuthTokenExchangeResponseJsonConverter());
+        options.Converters.Add(new OriginalReceiptDeliveryJsonConverter());
+        options.Converters.Add(new OriginalReceiptDeliveryPageJsonConverter());
         options.Converters.Add(new PageWebhookCompanyInvitationAcceptedJsonConverter());
         options.Converters.Add(new PageableObjectJsonConverter());
         options.Converters.Add(new PartyAddressJsonConverter());
@@ -105,6 +109,7 @@ public static class CheqiJson
         options.Converters.Add(new ReceiptFormatJsonConverter());
         options.Converters.Add(new ReceiptFormatNullableJsonConverter());
         options.Converters.Add(new ReceiptPayloadJsonConverter());
+        options.Converters.Add(new ReceiptSourceEnvelopeJsonConverter());
         options.Converters.Add(new ReceiptSubmissionResponseJsonConverter());
         options.Converters.Add(new ReceiptSupplierPartyJsonConverter());
         options.Converters.Add(new ReceivingPartyJsonConverter());
@@ -125,6 +130,7 @@ public static class CheqiJson
         options.Converters.Add(new RoutingIdentifierTypeNullableJsonConverter());
         options.Converters.Add(new SellingPartyJsonConverter());
         options.Converters.Add(new SortObjectJsonConverter());
+        options.Converters.Add(new SourceCapabilityJsonConverter());
         options.Converters.Add(new StoreDTOJsonConverter());
         options.Converters.Add(new SubmitEncryptedReceipt202ResponseJsonConverter());
         options.Converters.Add(new SupplierAddressJsonConverter());
